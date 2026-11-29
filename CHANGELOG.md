@@ -1,3 +1,29 @@
+## 2026-11-29 — SEJ 2025 vs DAIS, test 1: which expert-judgement values can DAIS produce?
+
+**Marcus 11-29:** download the SEJ 2025 samples and start testing whether they can recalibrate Ladrillo's DAIS. The SEJ
+is to inform the full model jointly with the observational constraints, and a snowfall-gain degree of freedom is in
+scope. Not for the poster; possibly a GMD revision (Tony and the editor permitting) or a short note. Product folder
+and findings: `outputs/sej25/README.md`; questions for Bob Kopp: `notes/sej25_questions_for_bob_2026-11-29.md`.
+- Downloaded `SEJ 2025 Monte Carlo Data.csv` (Zenodo 10.5281/zenodo.23543612, md5 match, 54 MB, ignored by git).
+  The file holds marginals only: every scenario × year column is sampled independently (max |Spearman| 0.012).
+  Accumulation and discharge look like gross cumulative fluxes, the net spread equals their combined spread, and
+  P(AIS < 0) is 0.355 at 2100 under 2 °C. 2–4.5 % of discharge samples are negative. `python/sej25_marginals.py`
+  (identity and sign gates, mutation-tested).
+- Test 1, `julia/sej25_reach.jl` + `python/sej25_reach_summary.py`: L27, the AIS priors as coded, and a wide design on
+  the SEJ's three GSAT paths. Once DAIS matches the 1979–2023 record (±3σ of IMBIE), it cannot produce the SEJ's
+  net-gain tail (29–41 % of the 2 °C / 2100 distribution lies below every draw), and κ up to 0.15 /K does not change
+  that. At 5 °C the SEJ's 2200–2300 upper tail needs λ of about 0.05–0.10 m/yr, above the paleo maximum 0.029. L27's
+  medians at 3.5–5 °C in 2100 are 2.1–2.8× the SEJ's.
+- **Tried and abandoned:** the first wide design varied κ at fixed log P0. Because DAIS uses absolute Antarctic
+  temperature (~ −18 °C), that also moved present-day snowfall by up to ~4.6×, and it made the net-gain draws look
+  like low-κ draws (median κ 0.031 vs 0.087). Quarantined at `outputs/quarantine/20261129_sej25_wide_kappa_level/`;
+  κ is now varied at fixed present-day precipitation. The L27 and prior rows reproduced exactly after the fix.
+- **Snowfall-gain term, measured before building it:** DAIS's median gross accumulation already rises more with
+  warming than the SEJ's (+13 % vs +7 % from 2 to 5 °C by 2300), and the SEJ's net-gain tail looks like
+  baseline-balance spread, not a forced snowfall response. Built as a sensitivity term, it would not reach that tail
+  under the record and would move the medians away from the SEJ. Raised with Marcus before any build.
+- Not done: the elicitation instrument PDF and process-driver CSV (need Marcus's OK to download); test 2 (inversion).
+
 ## 2026-10-23b — A merged worktree and the archive tarball moved to the Trash
 
 **Marcus 10-23:** the safe tier of the disk audit, stat-verified in `~/.Trash`.

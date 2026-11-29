@@ -24,8 +24,9 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
    added in FACTS2 stage 02. Was any dependence across years or scenarios elicited that the file does not carry?
 6. **Snowfall response to warming.** Median AIS accumulation barely depends on the warming level (2100: −583 / −588 /
    −617 mm at 2 / 3.5 / 5 °C; 2300: −1772 / −1794 / −1904), about 6–7 % from 2 to 5 °C, while median discharge rises
-   (2300: 2171 / 2870 / 3750). Is that low snowfall sensitivity the experts' view? It bears directly on whether a
-   snowfall-gain term in DAIS is what the SEJ supports.
+   (2300: 2171 / 2870 / 3750). Is that low snowfall sensitivity the experts' view? DAIS's median gross accumulation
+   already rises more with warming (L27: +13 % from 2 to 5 °C by 2300 vs the SEJ's +7 %), so a snowfall-gain term
+   moves DAIS away from the SEJ medians.
 7. **Scenario paths.** Confirm the GSAT paths the experts saw (0.7 °C in 2000, 1.2 in 2020, 1.7 / 2.0 / 2.5 in 2050,
    2.0 / 3.5 / 5.0 in 2100, flat to 2300) and their baseline (1850–1900?).
 
@@ -33,9 +34,15 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
 
 8. **The λ paleo constraint.** Ladrillo's fast-dynamics rate λ has a paleo prior (DAISfastdyn ensemble) that in
    practice rests on the Last Interglacial alone; the other three paleo constraints are inert. MICI-scale rates need λ
-   above the paleo maximum. [TEST 1 NUMBER: share of the SEJ 5 °C / 2300 AIS distribution DAIS can reach with λ inside vs
-   outside the paleo range.] Should the SEJ supersede the LIG constraint on λ, or multiply with it? The experts
-   presumably weighed the LIG evidence too.
+   above the paleo maximum. Test 1 (`outputs/sej25/README.md`): at 5 °C, 16–18 % of the SEJ's 2200 / 2300 AIS
+   distribution lies above every L27 draw that matches the 1979–2023 record, and 7 % above every draw with λ and T_crit
+   inside the paleo range. The draws that reach above the SEJ's 95th percentile at 5 °C / 2300 have λ of 0.047–0.103
+   m/yr (5th–50th percentile) against a paleo maximum of 0.029. Should the SEJ supersede the LIG constraint on λ, or
+   multiply with it? The experts presumably weighed the LIG evidence too.
+8b. **The middle goes the other way.** L27's Antarctic medians at 2100 are 49 / 299 / 493 mm (2 / 3.5 / 5 °C) against the
+   SEJ's 75 / 142 / 177, because the paleo threshold fires near 2.5 °C of global warming with λ ≈ 1 cm/yr. The SEJ
+   appears to want a lower median at high warming and a longer upper tail, i.e. a wider spread of λ (or of the
+   threshold), not simply a larger λ.
 9. **Double counting.** The experts know IMBIE and the paleo record, and Ladrillo is calibrated to both. A joint
    likelihood (observations × SEJ) counts them twice. Options: the SEJ as the prior and observations as the likelihood
    (Fuller, Wong & Keller 2017); a tempered SEJ term; or restricting the SEJ term to post-2100 targets. Bob's view?
@@ -47,9 +54,13 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
     SEJ decision maker is in the Monte Carlo file (performance-weighted or equal-weight)?
 10. **Which targets.** DAIS has one Antarctic ice volume (no EAIS/WAIS split) but separate accumulation and discharge
     terms. Total AIS only, or process level too? All nine scenario × year cells?
-11. **When the model cannot reach the SEJ.** L27 has no draw below the SEJ's AIS 5th percentile under SSP2-4.5 at 2100,
-    2150 or 2300 (L27 minimum +2.3 / +3.5 / +6.7 cm). If an observation-constrained DAIS cannot produce a 36 % chance of net
-    Antarctic gain by 2100, should the inversion report the conflict and stop, or let the SEJ pull against IMBIE?
+11. **When the model cannot reach the SEJ.** Test 1: DAIS can gain ice by 2100 (24 % of prior draws at 2 °C), but those
+    draws gain ice over 1979–2023 too (median 68σ from IMBIE). Among draws within ±3σ of IMBIE's 1979–2023 cumulative,
+    29–41 % of the SEJ's 2 °C / 2100 distribution lies below every draw, and none falls below the SEJ's 5th percentile
+    in any scenario or year, even with the snowfall sensitivity κ widened to 0.15 /K (2.5× the prior mean; the largest
+    gain is 37 mm against the SEJ's −271 mm). If the SEJ's net-gain tail comes from gross-flux spread (A3), should an
+    inversion target only the part of the SEJ the observed record allows, report the conflict, or let the SEJ pull
+    against IMBIE?
 12. **Pulse timing.** The SEJ fixes levels at three dates under three flat-after-2100 warming levels. The timing of a
     pulse response, and so the CO2-vs-CH4 difference, would come from DAIS's structure. Do the process-driver questions
     hold any information on response timescales that could constrain timing?
