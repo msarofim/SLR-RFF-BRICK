@@ -114,7 +114,7 @@ invented tolerance). The verdict must hold at half the density (candidates k ≤
 
 ### Test 2b results (2026-11-29)
 Candidates `sej25_resv.jl @ bdd4e54` (125 rows × 480, 0 failed runs; 10,262 of 60,000 dropped for firing by 2025 in
-control and resv, 3,972 in lag and both); inversion `sej25_pi_resv.py`; `[ARMS]` integrity check passes (10,885
+control and resv, 3,972 in lag and both); inversion `sej25_pi_resv.py` (rerun identical in every value; the provenance differs only in the commit, which moved between runs); `[ARMS]` integrity check passes (10,885
 never-firing candidates identical in all arms to 0 mm).
 
 **Pre-registered test: every arm fails, at both densities.** Worst held-out 2200 bin error (`lt_only_heldout2200`;
