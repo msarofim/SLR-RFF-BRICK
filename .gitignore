@@ -53,6 +53,9 @@ data/RFF-SP-socioeconomics/
 data/MimiBRICK/*
 !data/MimiBRICK/README.md
 !data/MimiBRICK/.gitkeep
+# SEJ 2025 Monte Carlo samples (54 MB, Zenodo 10.5281/zenodo.23543612); md5 and
+# download source in data/sej2025/README.md
+data/sej2025/*.csv
 
 # ===========================================================================
 # Large intermediate cubes — regenerable from FaIR (Tier 3) or Zenodo
