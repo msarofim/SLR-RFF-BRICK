@@ -11,7 +11,7 @@ SUBSETS locate the conflict instead.
 Candidate sets: test 2b (python/sej25_pi_resv.py's arms, with its shared bins) and test 2a's densest set
 (sej25_lamtc_cands_n125k160.csv, with its own bins as in python/sej25_pi_lamtc.py). Not pre-registered: added
 2026-11-29 after the test 2b inversion stalled at a near-identical residual in every arm. Deterministic (HiGHS).
-Writes outputs/sej25/pi_resv_n125k480/sej25_lp_feasibility.csv. Run with `python -I`.
+Weights sum to one in `joint` (rows fix it in `lt_only`). Writes outputs/sej25/pi_resv_n125k480/sej25_lp_feasibility.csv. Run with `python -I`.
 """
 import argparse
 import os
@@ -71,6 +71,11 @@ def min_violation(b, edges, use, rowfix):
         r = rinv.max() + 1
         a_eq = vstack([a_eq, hstack([csr_matrix((np.ones(n), (rinv, np.arange(n))), shape=(r, n)), csr_matrix((r, 2 * m))])])
         rhs = np.concatenate([rhs, np.full(r, 1.0 / r)])
+    else:
+        ## weights sum to one. Without this the LP can shed mass instead of misplacing it (an empty bin of mass p then
+        ## costs p, not 2p); exact-fit (zero) answers are unaffected. Caught by [NEG] on the first run, 2026-11-29.
+        a_eq = vstack([a_eq, hstack([csr_matrix(np.ones((1, n))), csr_matrix((1, 2 * m))])])
+        rhs = np.concatenate([rhs, [1.0]])
     res = linprog(np.concatenate([np.zeros(n), np.ones(2 * m)]), A_eq=a_eq.tocsr(), b_eq=rhs, bounds=(0, None),
                   method="highs")
     if res.status != 0:
