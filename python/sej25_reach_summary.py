@@ -65,7 +65,7 @@ def main():
     prov = (f"python/sej25_reach_summary.py @ {git_commit()} | draws {os.path.basename(args.draws)} from {draws_prov} "
             f"({nfail} failed runs dropped) | record screen |cum 1979-2023 - {IMBIE_CUM_7923[0]}| <= {RECORD_K} x "
             f"{IMBIE_CUM_7923[1]} cm (IMBIE 2026) | paleo fd range lambda {PALEO_LAM} T_crit {PALEO_TCRIT} | "
-            f"kappa prior {KAPPA_PRIOR} | SEJ {sm.SEJ_DOI}, AIS = E + W, mm SLE; reference year assumed 2000 for both")
+            f"kappa prior {KAPPA_PRIOR} | SEJ {sm.SEJ_DOI}, AIS = E + W, mm SLE rel 2005 on both sides (SEJ instrument p. 7)")
 
     rows, tails = [], []
     for ens in ["L27", "prior", "wide"]:

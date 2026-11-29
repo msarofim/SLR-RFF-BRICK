@@ -20,7 +20,7 @@
 ## after 2100. OHC (thermal expansion feeds DAIS through sea level) is a FaIR mean file per scenario
 ## (OHC_TAG); the L27 ensemble is also run with the OHC swapped (OHC_SENS) to price that choice.
 ##
-## OUTPUT per draw x scenario: AIS net and its channels, cumulative from REF_YEAR, mm SLE in the
+## OUTPUT per draw x scenario: AIS net and its channels, cumulative from REF_YEAR (2005, the SEJ's zero), mm SLE in the
 ## model's own conversion (57 m <-> the draw's 1850 volume) so the channels sum to the net:
 ##   acc    gross accumulation  = -SLE(sum precipitation * pi * R^2)
 ##   runoff = +SLE(sum (gross accumulation - beta_total))
@@ -33,6 +33,7 @@
 ## ============================================================================
 using CSV, DataFrames, Mimi, MimiBRICK, Statistics, Printf, Dates, Random, Distributions, LinearAlgebra
 include(joinpath(@__DIR__, "ladrillo_projection.jl"))
+include(joinpath(@__DIR__, "sej25_common.jl"))     # scenario paths, REF_YEAR (2005), channels()
 
 const SCRIPT  = "sej25_reach.jl"
 const SMOKE   = "--smoke" in ARGS
@@ -44,46 +45,13 @@ const N_WIDE  = SMOKE ? 20 : 10_000
 const POST_PATH = LADRILLO_POSTERIOR_CSV     # L27
 const PRIORS_CSV = joinpath(LADRILLO_REPO, "outputs/ladrillo_priors_L27.csv")
 const GEO_FILE   = joinpath(LADRILLO_REPO, "outputs/paleo_geo_prior_ton.csv")
-const Y0, Y1 = 1850, 2300
-const HIST_TAG, HIST_END = "ssp245", 2020
-const SCEN = [2.0, 3.5, 5.0]                                   # GSAT in 2100 (C), flat after
-const SEJ_ANCHORS = Dict(2.0 => [(2050, 1.7), (2100, 2.0)],    # FACTS2 pick script reference paths
-                         3.5 => [(2050, 2.0), (2100, 3.5)],
-                         5.0 => [(2050, 2.5), (2100, 5.0)])
-const OHC_TAG  = Dict(2.0 => "ssp126", 3.5 => "ssp245", 5.0 => "ssp585")
 const OHC_SENS = [(2.0, "ssp245"), (5.0, "ssp245")]           # L27 only
-const REF_YEAR = 2000
-const YEARS_OUT = [2100, 2200, 2300]
 const LAM_WIDE   = (1e-3, 0.2)      # m SLE / yr, log-uniform (paleo draws span 0.0022-0.029)
 const TCRIT_WIDE = (-18.0, -12.0)   # C Antarctic (paleo draws span -16.9 to -14.0)
 const KAPPA_WIDE = (0.0, 0.15)      # 1/K (prior N(0.0588, 0.0166) on [0.025, 0.085])
 const TN_NAMES = ["ais_ocean_temperature₀", "antarctic_alpha", "antarctic_nu", "anto_alpha", "anto_beta",
                   "antarctic_kappa", "ais_gmst_amp"]
 const GEO_NAMES = ["ais_mu", "ais_bedheight0", "ais_slope", "ais_iceflow0", "ais_precip0_LOG", "ais_runoff_Ton", "ais_c"]
-const V_SLE = 57.0                  # m SLE of the 1850 volume, as in the component
-
-years = collect(Y0:Y1); yi(y) = findfirst(==(y), years)
-
-## ---------------- climate ----------------
-gfile = _yearmap(joinpath(LADRILLO_OBS, "fair_mean_gmst_$(HIST_TAG).csv"), "gmst_C")
-graw  = [gfile[y] for y in years]
-goff  = mean(graw[yi(1850):yi(1900)])           # the file's own 1850-1900 mean (frame of the SEJ anchors)
-function gmst_path(s)
-    knots = vcat([(HIST_END, graw[yi(HIST_END)] - goff)], SEJ_ANCHORS[s])
-    g = copy(graw)
-    for (k, y) in enumerate(years)
-        y <= HIST_END && continue
-        if y >= knots[end][1]
-            g[k] = knots[end][2] + goff
-        else
-            j = findlast(kn -> kn[1] <= y, knots)
-            (ya, a), (yb, b) = knots[j], knots[j + 1]
-            g[k] = a + (b - a) * (y - ya) / (yb - ya) + goff
-        end
-    end
-    g
-end
-ohc_of(tag) = (o = _yearmap(joinpath(LADRILLO_OBS, "fair_mean_ohc_$(tag).csv"), "ohc_1e22J"); [o[y] for y in years])
 
 ## ---------------- ensembles ----------------
 post = ladrillo_posterior(path=POST_PATH, cols=:all, nthin=NTHIN)
@@ -143,30 +111,8 @@ ens["wide"]  = make_ensemble(rng, N_WIDE;  wide=true)
         N_PRIOR, N_WIDE, VARIANT, SMOKE ? "  ** SMOKE **" : "")
 
 ## ---------------- runs ----------------
-f64(v) = [ismissing(e) ? NaN : Float64(e) for e in v]
-function channels(bf)
-    m = bf.m; A = :antarctic_icesheet
-    V = f64(m[A, :ais_volume]); V0 = V[1]
-    sle(x) = 1000.0 * V_SLE * x / V0                       # m^3 ice -> mm SLE
-    P = f64(m[A, :precipitation]); R = f64(m[A, :ais_radius])
-    gross = vcat(NaN, P[2:end] .* π .* R[1:end-1] .^ 2)
-    bt = f64(m[A, :β_total]); fl = f64(m[A, :ice_flux]); fd = f64(m[A, :disintegration_rate])
-    net = 1000.0 .* f64(m[A, :ais_sea_level])
-    i0 = yi(REF_YEAR)
-    out = Dict{String,Float64}()
-    for y in YEARS_OUT
-        ii = (i0 + 1):yi(y)
-        acc = -sle(sum(gross[ii])); ro = sle(sum(gross[ii] .- bt[ii])); dis = -sle(sum(fl[ii])); fst = -sle(sum(fd[ii]))
-        n_ = net[yi(y)] - net[i0]
-        out["net_$y"] = n_; out["acc_$y"] = acc; out["runoff_$y"] = ro; out["dis_$y"] = dis; out["fast_$y"] = fst
-        out["iso_$y"] = n_ - (acc + ro + dis + fst)
-    end
-    out["cum_7923_cm"] = (net[yi(2023)] - net[yi(1978)]) / 10.0
-    out
-end
-
 const OUTCOLS = vcat(["net_$y" for y in YEARS_OUT], ["acc_$y" for y in YEARS_OUT], ["runoff_$y" for y in YEARS_OUT],
-                     ["dis_$y" for y in YEARS_OUT], ["fast_$y" for y in YEARS_OUT], ["iso_$y" for y in YEARS_OUT], ["cum_7923_cm"])
+                     ["dis_$y" for y in YEARS_OUT], ["fast_$y" for y in YEARS_OUT], ["iso_$y" for y in YEARS_OUT], ["cum_7923_cm", "fire_year"])
 const PARCOLS = ["antarctic_lambda", "antarctic_temp_threshold", "antarctic_kappa", "ais_gmst_amp", "ais_precip_u",
                  "ais_iceflow0", "antarctic_alpha", "anto_alpha", "anto_beta", "ais_runoff_Ton", "ais_c"]
 rows = DataFrame()

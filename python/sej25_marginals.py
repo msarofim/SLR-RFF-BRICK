@@ -21,11 +21,11 @@ SEJ_FILE = "data/sej2025/SEJ_2025_Monte_Carlo_Data.csv"
 SEJ_MD5 = "e2ae69dfe6abd1b0c4c7797473842029"
 SEJ_DOI = "10.5281/zenodo.23543612"
 SCENARIOS = {"2": 2.0, "35": 3.5, "5": 5.0}          # GSAT in 2100, held to 2300 (deg C)
-YEARS = {"21": 2100, "22": 2200, "23": 2300}        # '22' = 2200 per the FACTS2 pick script (unconfirmed)
+YEARS = {"21": 2100, "22": 2200, "23": 2300}        # codes per the elicitation instrument (e.g. GrA-2-22 = 2200, p. 10)
 SHEETS = {"E": "EAIS", "W": "WAIS", "G": "GrIS"}
 PROCESSES = {"A": "accumulation", "D": "discharge", "R": "runoff", "": "net"}
 QUANTILES = [0.01, 0.05, 0.10, 0.17, 0.25, 0.50, 0.75, 0.83, 0.90, 0.95, 0.99]
-UNITS = "mm SLE (reference year not stated in the source; consistent with 2000)"
+UNITS = "mm SLE relative to the AR6 1995-2014 baseline, zero in 2005 (elicitation instrument p. 7)"
 OUT_DIR = "outputs/sej25"
 
 
@@ -96,7 +96,7 @@ def main():
     d = load()
     gates(d)
     prov = (f"python/sej25_marginals.py @ {git_commit()} | source {SEJ_DOI} md5 {SEJ_MD5} | "
-            f"50000 independent samples per column | units {UNITS} | year code 22 read as 2200 (unconfirmed)")
+            f"50000 independent samples per column | units {UNITS} | A/D/R are gross cumulative fluxes from 2005 (instrument pp. 8, 13, 18)")
 
     rows = []
     for sh in ["E", "W", "AIS", "G", "SLR"]:
