@@ -362,3 +362,5 @@ outputs/ic_ladrillo_vs_brick20_*_rho*_perdraw.csv
 # SEJ test 1 per-draw output (110 MB, regenerable from julia/sej25_reach.jl; summaries are committed)
 outputs/sej25/sej25_reach_draws*.csv
 outputs/sej25/sej25_lamtc_cands*.csv
+data/sej2025/**/*.csv
+data/sej2025/**/*.pdf

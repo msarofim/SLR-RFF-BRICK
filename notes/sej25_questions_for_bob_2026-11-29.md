@@ -7,6 +7,14 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
 
 ## A. Reading the SEJ file
 
+**Answered by the elicitation instrument** (`data/sej2025/instrument/`, downloaded 11-29): the answers are cumulative
+mm "relative to the 1995-2014 baseline level employed by AR6, which we treat as equal to zero in the mid-point year
+2005" (p. 7); code `22` is 2200 (p. 10); accumulation, runoff and discharge are gross cumulative fluxes from 2005, and
+experts were shown baseline rates (WAIS accumulation 970 and discharge −1070 Gt/yr; EAIS 1075 and −1105 Gt/yr;
+pp. 13, 18); they gave 5 / 50 / 95 percentiles per process, and totals were optional (p. 9); the GSAT paths are as
+in A7, relative to 1850-1900 (p. 7). So A1, A2 and A7 are closed; A3 narrows to how the analysts combined the
+process answers into a net; A4 to how the tails beyond the elicited 5th and 95th percentiles were built.
+
 1. **Year codes and reference year.** Is the `_22` column 2200? The FACTS2 pick script lists the endpoints as
    2100 / 2200 / 2300, while the repo README quotes 2150. And what is the reference year of the cumulative values (2000)?
 2. **Accumulation, discharge, runoff: gross fluxes or changes?** Their medians grow nearly linearly with time at about
@@ -62,12 +70,16 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
     inversion target only the part of the SEJ the observed record allows, report the conflict, or let the SEJ pull
     against IMBIE?
 12. **Pulse timing.** The SEJ fixes levels at three dates under three flat-after-2100 warming levels. The timing of a
-    pulse response, and so the CO2-vs-CH4 difference, would come from DAIS's structure. Do the process-driver questions
-    hold any information on response timescales that could constrain timing?
+    pulse response, and so the CO2-vs-CH4 difference, would come from DAIS's structure. The process-driver responses
+    (Zenodo CSV) are categorical (dominant SMB, ocean and dynamical processes per sheet, scenario and century), so they
+    carry no timescale information. Is there any other source of timing information in the elicitation?
+12b. **Southern Hemisphere polar amplification.** The instrument asked each expert for the SH polar amplification
+    factor they assumed (p. 36). Ladrillo maps global to Antarctic warming with a sampled factor (prior N(1.09, 0.18)).
+    Could the experts' answers be shared? A mismatch there would shift where DAIS's threshold fires on the SEJ's paths.
 13. **Greenland.** Same exercise for Ladrillo's Greenland module? L27 GIS under SSP2-4.5 at 2300 is 17.9 cm
     (11.5–40.7) against the SEJ's 77 (−17 to 234), not like-for-like.
 14. **Citation and timing.** When will the SEJ manuscript be citable (for a GMD revision or a short note)?
 
-## Files that would answer A1–A4 and A7 (not downloaded; needs Marcus's OK)
-- `ICE_SHEET_SEJ_elicitation_instrument.pdf` (570,979 bytes) and `2025 SEJ Elicitation Responses Process Drivers.csv`
-  (8,466 bytes), same Zenodo record.
+## Files read
+- `ICE_SHEET_SEJ_elicitation_instrument.pdf` and `2025 SEJ Elicitation Responses Process Drivers.csv` (Zenodo
+  23543612; md5 match), in `data/sej2025/instrument/` and `data/sej2025/process_drivers/`.
