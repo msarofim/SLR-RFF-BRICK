@@ -114,3 +114,15 @@ process answers into a net; A4 to how the tails beyond the elicited 5th and 95th
   and 25th percentiles (0.044 of the 0.20 target), less in the upper bins.
 - **Baselines** are answered in the instrument (p. 7): GSAT vs 1850–1900; ice relative to AR6 1995–2014, zero in 2005.
 - **L27's Antarctic likelihood term is Frederikse 2020's AIS component;** IMBIE-2026 is out-of-sample in the GMD draft.
+
+## ⚠ Correction to 12a after test 2b (2026-11-29, later; `outputs/sej25/README.md` test 2b)
+The premise "DAIS's constant post-onset rate cannot slow like the SEJ's 5 °C upper tail" is withdrawn. An exact
+linear-programme check (`python/sej25_lp_feasibility.py`) shows stock DAIS can match all three 5 °C cells at once,
+2200 included, even with the L27 rows held at equal weight: at the inversion's bin resolution, the SEJ's 5 °C
+distributions are a reweighting of constant-rate draws. What fails is PREDICTION: fitted on 2100 and 2300 only, the
+minimum-information weights put 0.045 (of 0.20) between the SEJ's 5th and 25th percentiles at 2200. So the SEJ's
+2200 marginal carries information the other two horizons do not, and the file (independent marginals per year) says
+nothing about per-draw timing, which is what a pulse needs. Suggested wording for the email: "At 5 °C the SEJ's lower
+quantiles rise less over 2100–2200 than over 2200–2300 and its upper quantiles more. If each draw kept its rank across
+horizons, that would mean late onset for some draws and slowing for others. Is that intended, or a by-product of
+eliciting each horizon separately? Is there any per-draw (or per-expert) timing information?"

@@ -1,3 +1,30 @@
+## 2026-11-29c — SEJ 2025 test 2b: finite reservoir and lagged onset for DAIS; the 5 °C timing reading revised
+
+**Marcus 11-29:** continue from handoff 2026-11-29b (its proposed next step: scope a finite-reservoir fast-dynamics
+term against the SEJ's 5 °C timing); also review the draft email to Bob. Findings: `outputs/sej25/README.md`.
+- Diagnosis before building: the test 2a 5 °C / 2200 miss sits mostly between the SEJ's 5th and 25th percentiles
+  (0.044 of 0.20), so a reservoir alone (concave paths) was predicted not to fix it. A lagged onset (convex paths) was
+  added as a second term; both were scoped as a factorial on shared draws.
+- `julia/antarctic_icesheet_resv_component.jl` (fork of the magdep component; R0 = ∞, τ = 0 is a literal skip) and
+  `julia/sej25_resv_gate.jl`: bit-identical to stock in 96/96 runs, both closed forms to 1e-14, mutations detected.
+  `julia/sej25_resv.jl`: 125 L27 rows × 480 candidates × 4 arms × 3 SEJ paths (720k runs, 17 min on 6 local
+  processes; Torch not needed). `python/sej25_pi_resv.py`: inversion per arm on shared bins.
+- **Pre-registered result: every arm fails the held-out 2200 test** (5 °C worst bin error control 0.166, reservoir
+  0.181, lag 0.124, both 0.114, against a line of 0.020; same at half density). The lag worsens 3.5 °C (0.068).
+- **Post hoc (`python/sej25_lp_feasibility.py`, exact LP):** stock DAIS fits all three 5 °C cells exactly with rows at
+  equal weight, so test 2a's "structural limit on response timing" is withdrawn: the miss is a failure to predict 2200
+  from 2100 and 2300. What blocks an exact nine-cell fit is the warming dependence (2 °C cells with 5 °C / 2300, about
+  0.05 of probability mass). Reservoir + lag removes it when rows may be reweighted. Test 2a's exact `joint` fit
+  depended on the draw (an independent draw at 3× density is infeasible). The implied (λ, T_crit) replicate.
+- **Tried and changed:** the lag mutation in the gate was first τ = 1 yr, which cannot move an onset year in 30 of 86
+  firing runs (the flux is binary), so it was raised to 20 yr. The first LP formulation let weights sum to less than
+  one, so an empty bin cost p instead of 2p; the built-in negative control caught it before any number was used
+  (zero-violation answers were unaffected). The first launch of the six chunks was refused by the shell (bash 3.2
+  arrays in a background command); relaunched with a plain `wait`.
+- Email review for Marcus: the facts checked (repo ownership, IMBIE 2023 anchoring in the repo's trajectory code,
+  negative discharge by sheet, the snowfall tail against the net-gain probability, the corrected 12a) are appended to
+  `notes/sej25_questions_for_bob_2026-11-29.md`.
+
 ## 2026-11-29b — SEJ 2025 test 2a: the (λ, T_crit) the expert judgement implies; instrument read; reference year 2005
 
 **Marcus 11-29:** download the elicitation instrument and the process-driver responses, and run test 2a.

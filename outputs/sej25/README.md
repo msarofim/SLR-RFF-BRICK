@@ -17,6 +17,8 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | questions for Bob Kopp | `notes/sej25_questions_for_bob_2026-11-29.md` |
 | test 2b component (finite reservoir R0, lagged onset tau) + its gates | `julia/antarctic_icesheet_resv_component.jl`; `julia/sej25_resv_gate.jl` |
 | test 2b candidates (four arms on shared draws) | `julia/sej25_resv.jl` → `sej25_resv_cands_n125k480_c*of6.csv` (ignored; regenerable) |
+| test 2b inversion | `python/sej25_pi_resv.py` → `pi_resv_n125k480/sej25_pi_{fit,params}.csv` (+ weights, ignored) |
+| exact-feasibility check (LP), tests 2a and 2b | `python/sej25_lp_feasibility.py` → `pi_resv_n125k480/sej25_lp_feasibility.csv` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
@@ -72,6 +74,20 @@ observational fit is untouched; `joint` also reweights rows. Three candidate den
   all-cells `lt_only` fit from converging (worst bin 0.054 at 160 per row). A structural limit on response timing,
   not sampling.
 
+**Revised 2026-11-29 after test 2b (the two statements above that it changes; the parameter findings stand and
+replicate):**
+- *"λ and T_crit alone can fit 2100 and 2300"* holds to a bin error of about 0.02, not exactly. An exact linear-programme
+  check (`python/sej25_lp_feasibility.py`) finds no exact `lt_only` fit of the 2100 + 2300 cells on test 2a's densest
+  candidates (minimum total misplacement 0.068) or on an independent draw at three times the density (0.10). Test 2a's
+  `joint` fits converged exactly; the independent draw's do not (0.10), so that convergence depended on the draw.
+- *"A structural limit on response timing"* is withdrawn. Stock DAIS matches all three 5 °C cells exactly, 2200
+  included, with the L27 rows at equal weight: at this bin resolution the SEJ's 5 °C distributions are a reweighting
+  of constant-rate draws. The 5 °C / 2200 miss is a failure to PREDICT 2200 from 2100 and 2300 (the minimum-information
+  weights), so the 2200 cells carry information of their own. The conflict that does stop an exact fit is across
+  warming levels: the 2 °C cells together with 5 °C / 2300 (every single-scenario subset fits exactly).
+- The implied (λ, T_crit) replicate on the independent draw (test 2b control arm, 480 per row): P(g_crit < 2 °C)
+  0.73–0.74, median onset 1.81–1.84 °C, λ median 0.010, 95th percentile 0.065–0.081 m/yr.
+
 ## Test 2b (2026-11-29, PRE-REGISTERED before the run): can a finite reservoir or a lagged onset fix the 5 °C timing?
 **Why.** In test 2a's held-out fit (125 rows × 160) every DAIS draw at 5 °C reaches 50–51.5 % of its 2100–2300 rise
 by 2200, because the fast-dynamics rate is constant after onset. The SEJ's 5th and 25th percentiles reach about 36 %,
@@ -95,3 +111,50 @@ temperature inputs on the SEJ paths are SSP stand-ins); the R0 and τ boxes; the
 **Success line (per arm, `lt_only_heldout2200`, same candidate set):** the worst bin error over all three 2200 cells is
 at most the larger of the control's held-out 2200 errors at 2 and 3.5 °C (an ordering between measured quantities; no
 invented tolerance). The verdict must hold at half the density (candidates k ≤ 240 of the same run).
+
+### Test 2b results (2026-11-29)
+Candidates `sej25_resv.jl @ bdd4e54` (125 rows × 480, 0 failed runs; 10,262 of 60,000 dropped for firing by 2025 in
+control and resv, 3,972 in lag and both); inversion `sej25_pi_resv.py`; `[ARMS]` integrity check passes (10,885
+never-firing candidates identical in all arms to 0 mm).
+
+**Pre-registered test: every arm fails, at both densities.** Worst held-out 2200 bin error (`lt_only_heldout2200`;
+line = 0.020, the control's larger error at 2 and 3.5 °C):
+
+| arm | 2 °C | 3.5 °C | 5 °C | 5 °C / 2200 bin masses (target .05 .20 .25 .25 .20 .05) | half density, worst |
+|---|---|---|---|---|---|
+| control | 0.015 | 0.020 | 0.166 | .039 .045 .416 .322 .135 .044 | 0.167 |
+| resv | 0.027 | 0.034 | 0.181 | .038 .030 .431 .265 .173 .064 | 0.173 |
+| lag | 0.034 | 0.068 | 0.124 | .038 .140 .363 .339 .076 .043 | 0.124 |
+| both | 0.031 | 0.063 | 0.114 | .038 .111 .364 .321 .125 .041 | 0.122 |
+
+Predictions: (1) held (control 0.166, 5–25 % bin 0.045); (2) held (the reservoir moves the upper bins toward target,
+0.265 and 0.173, and leaves the 5–25 % bin at 0.030); (3) partly (the lag raises the 5–25 % bin to 0.140 but empties
+the 75–95 % bin, and it worsens the 3.5 °C prediction to 0.068). The fitted (2100, 2300) cells end at 0.02–0.025 in
+every arm. Weighted parameters: reservoir R0 median 13–14 m (box median 3.9 m; 5th percentile 1.5–1.7 m); lag τ
+median 23 yr (box 35), 95th percentile 195 yr (box 242); in `both`, R0 median about 10 m and τ 25–33 yr.
+
+**Post hoc, not pre-registered: exact feasibility (LP).** Added because the inversion stalled at about the same
+residual in every arm. Minimum total misplaced probability mass (counted twice: short + over), `joint` / `lt_only`:
+
+| candidates | all 9 cells | 2100 + 2300 | all but 2 °C / 2100 | 5 °C cells | 3.5 + 5 °C | 2 °C cells | 2 °C cells + 5 °C / 2300 |
+|---|---|---|---|---|---|---|---|
+| 2b control (stock) | 0.10 / 0.10 | 0.10 / 0.10 | 0 / 0.052 | 0 / 0 | 0 / 0 | 0 / 0 | 0.10 / 0.10 |
+| 2b resv | 0.10 / 0.34 | 0.10 / 0.10 | 0.10 / 0.26 | 0 / 0 | 0 / 0 | 0 / 0 | 0.10 / 0.10 |
+| 2b lag | 0.10 / 0.10 | 0.10 / 0.10 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0.10 / 0.10 |
+| 2b both | 0 / 0.084 | 0 / 0.084 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0.084 |
+| 2a n125k160 (stock) | 0 / 0.31 | 0 / 0.068 | | | | | |
+
+(Negative control built in: removing every candidate in one bin of mass 0.05 gives 0.10. Run twice, byte-identical.)
+- **The SEJ's 5 °C time profile does not need a new term.** Stock DAIS fits all three 5 °C cells exactly with rows at
+  equal weight. The held-out miss is a prediction failure: 2100 and 2300 do not determine 2200, so a calibration must
+  target all three horizons.
+- **What stops stock DAIS fitting all nine cells is the warming dependence.** Each warming level alone fits exactly;
+  the 2 °C cells together with 5 °C / 2300 do not. In DAIS one (λ, T_crit) per draw sets the response at every warming
+  level, and the SEJ's scenario dependence is weak (test 1: difference of medians at 2100 of 102 mm against L27's 443).
+  The misplaced mass is about 0.05 of probability.
+- **Reservoir + lag removes that conflict** when rows may be reweighted (exact on all nine cells), not with rows at
+  equal weight (0.084). The reservoir alone, with R0 drawn per candidate from the box, fits worse than the control,
+  because the arms are alternatives on shared draws and not nested.
+- **For pulse work:** the SEJ file has independent marginals per year and per scenario, so it does not constrain
+  per-draw timing. Whether a pulse shifts an onset date or depletes a reservoir has to come from structure or from
+  the experts (Bob list 12a, revised).
