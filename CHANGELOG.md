@@ -1,3 +1,24 @@
+## 2026-11-29b — SEJ 2025 test 2a: the (λ, T_crit) the expert judgement implies; instrument read; reference year 2005
+
+**Marcus 11-29:** download the elicitation instrument and the process-driver responses, and run test 2a.
+Findings and file map: `outputs/sej25/README.md`.
+- The instrument (Zenodo 23543612, md5 match) puts the SEJ's zero at 2005 (AR6 1995–2014 baseline), confirms code 22 =
+  2200, and shows the experts gave 5/50/95 percentiles of gross accumulation, runoff and discharge from 2005, given
+  baseline rates (totals optional). Test 1 had measured DAIS from 2000 (~1.2 mm off at 2100): its outputs and the
+  marginals tables (wrong unit label) are quarantined at `outputs/quarantine/20261129b_sej25_reference_year/` and
+  regenerated. Conclusions unchanged. The process-driver file is categorical, with no timescale information.
+- Test 2a, `julia/sej25_lamtc.jl` (shared code now in `julia/sej25_common.jl`) + `python/sej25_pi_lamtc.py`:
+  probabilistic inversion (IPF on SEJ quantile bins) of the record-allowed part of the SEJ onto (λ, T_crit), L27's
+  other parameters fixed. Implied: onset below 2 °C of global warming with probability 0.67–0.75 (paleo pairs
+  0.09–0.13), λ median about unchanged, 95th percentile 0.073–0.086 m/yr (paleo 0.015–0.017). With 2200 held out the
+  fit predicts 2200 at 2 and 3.5 °C but not at 5 °C: DAIS's constant post-onset rate cannot slow the way the SEJ's
+  5 °C upper tail does.
+- **Tried and kept as a check:** at 10 candidates per row the λ/T_crit-only inversion did not converge (worst bin
+  0.30). Before reading that as infeasibility, reran at 40 and 160 per row (same cost): the error fell to 0.053 and
+  0.017 with 2200 held out, so it was sampling; the remaining all-cells error (0.054) is the 5 °C / 2200 cell.
+- **Gate fixed before use:** the first synthetic IPF gate used three monotone functions of one variable, so their
+  bins were identical and a shuffled cell could not fail it. Rebuilt with two variables; both mutations now fail.
+
 ## 2026-11-29 — SEJ 2025 vs DAIS, test 1: which expert-judgement values can DAIS produce?
 
 **Marcus 11-29:** download the SEJ 2025 samples and start testing whether they can recalibrate Ladrillo's DAIS. The SEJ

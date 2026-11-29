@@ -45,8 +45,11 @@ process answers into a net; A4 to how the tails beyond the elicited 5th and 95th
    above the paleo maximum. Test 1 (`outputs/sej25/README.md`): at 5 °C, 16–18 % of the SEJ's 2200 / 2300 AIS
    distribution lies above every L27 draw that matches the 1979–2023 record, and 7 % above every draw with λ and T_crit
    inside the paleo range. The draws that reach above the SEJ's 95th percentile at 5 °C / 2300 have λ of 0.047–0.103
-   m/yr (5th–50th percentile) against a paleo maximum of 0.029. Should the SEJ supersede the LIG constraint on λ, or
-   multiply with it? The experts presumably weighed the LIG evidence too.
+   m/yr (5th–50th percentile) against a paleo maximum of 0.029. Test 2a (a probabilistic inversion of the SEJ's
+   record-allowed part onto (λ, T_crit), with L27's other parameters fixed): the SEJ implies an onset below 2 °C of
+   global warming with probability 0.67–0.75 (paleo pairs 0.09–0.13; median onset 1.83 vs 2.62 °C), a λ median about
+   unchanged (0.008–0.011 vs 0.0097 m/yr) and a 95th percentile of 0.073–0.086 (paleo 0.015–0.017). Should the SEJ
+   supersede the LIG constraint on λ, or multiply with it? The experts presumably weighed the LIG evidence too.
 8b. **The middle goes the other way.** L27's Antarctic medians at 2100 are 49 / 299 / 493 mm (2 / 3.5 / 5 °C) against the
    SEJ's 75 / 142 / 177, because the paleo threshold fires near 2.5 °C of global warming with λ ≈ 1 cm/yr. The SEJ
    appears to want a lower median at high warming and a longer upper tail, i.e. a wider spread of λ (or of the
@@ -73,6 +76,11 @@ process answers into a net; A4 to how the tails beyond the elicited 5th and 95th
     pulse response, and so the CO2-vs-CH4 difference, would come from DAIS's structure. The process-driver responses
     (Zenodo CSV) are categorical (dominant SMB, ocean and dynamical processes per sheet, scenario and century), so they
     carry no timescale information. Is there any other source of timing information in the elicitation?
+12a. **Does the 5 °C upper tail slow after 2200 on purpose?** Fitted on 2100 and 2300, DAIS predicts the SEJ's 2200
+    distribution well at 2 and 3.5 °C but not at 5 °C (bin error 0.15–0.19): the SEJ's 5 °C 75th percentile rises
+    2.56 m over 2100–2200 and 1.67 m over 2200–2300, while DAIS's fast dynamics runs at a constant rate once it starts.
+    Is the slowing the experts' view (e.g. marine basins emptying), or a by-product of combining marginals per year?
+    It matters for pulse timing.
 12b. **Southern Hemisphere polar amplification.** The instrument asked each expert for the SH polar amplification
     factor they assumed (p. 36). Ladrillo maps global to Antarctic warming with a sampled factor (prior N(1.09, 0.18)).
     Could the experts' answers be shared? A mismatch there would shift where DAIS's threshold fires on the SEJ's paths.

@@ -364,3 +364,4 @@ outputs/sej25/sej25_reach_draws*.csv
 outputs/sej25/sej25_lamtc_cands*.csv
 data/sej2025/**/*.csv
 data/sej2025/**/*.pdf
+outputs/sej25/**/sej25_pi_weights.csv
