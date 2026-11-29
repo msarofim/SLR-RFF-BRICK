@@ -13,7 +13,7 @@
 ## (sej25_common.jl). Records net AIS and the fast-dynamics channel at 2100/2200/2300 (mm SLE rel 2005)
 ## and the first firing year (the inversion drops candidates that fire by FIRE_RECORD_END, as products do).
 ##
-##   julia --project=julia_v2 julia/sej25_lamtc.jl [--smoke] [--out=outputs/sej25]
+##   julia --project=julia_v2 julia/sej25_lamtc.jl [--smoke] [--nthin=2000] [--k=10] [--out=outputs/sej25]
 ## ============================================================================
 using CSV, DataFrames, Mimi, MimiBRICK, Statistics, Printf, Dates, Random, Distributions
 include(joinpath(@__DIR__, "ladrillo_projection.jl"))
@@ -23,8 +23,11 @@ const SCRIPT  = "sej25_lamtc.jl"
 const SMOKE   = "--smoke" in ARGS
 const OUTDIR  = (i = findfirst(a -> startswith(a, "--out="), ARGS); i === nothing ? joinpath(LADRILLO_REPO, "outputs/sej25") : ARGS[i][7:end])
 const SEED    = 20261130                     # RNG for the box candidates (recorded in the output)
-const NTHIN   = SMOKE ? 10 : 2000
-const K       = SMOKE ? 3 : 10               # box candidates per L27 row
+_argint(k, d) = (i = findfirst(a -> startswith(a, "--$k="), ARGS); i === nothing ? d : parse(Int, split(ARGS[i], "=")[2]))
+const NTHIN   = SMOKE ? 10 : _argint("nthin", 2000)
+const K       = SMOKE ? 3 : _argint("k", 10)  # box candidates per L27 row
+## Output name carries the design when it is not the default (2000 rows x 10), so a power run never overwrites it.
+const DESIGN_SFX = (NTHIN, K) == (2000, 10) ? "" : "_n$(NTHIN)k$(K)"
 const POST_PATH = LADRILLO_POSTERIOR_CSV     # L27
 const LAM_BOX   = (1e-3, 0.2)                # m SLE / yr, log-uniform (paleo draws span 0.0022-0.029)
 const TCRIT_BOX = (-18.0, -12.0)             # C Antarctic, uniform (paleo draws span -16.9 to -14.0)
@@ -79,7 +82,7 @@ rows.provenance .= "$SCRIPT @ $commit | seed $SEED (Xoshiro) | $(basename(POST_P
     "GMST $HIST_TAG FaIR mean to $HIST_END then SEJ anchors $(sort(collect(SEJ_ANCHORS))) (1850-1900), flat after 2100 | " *
     "OHC $(sort(collect(OHC_TAG))) | stock DAIS, LWS $(LWS_MODE) | mm SLE rel $REF_YEAR (model 57 m / V1850) | julia $(VERSION)"
 mkpath(OUTDIR)
-path = joinpath(OUTDIR, SMOKE ? "sej25_lamtc_cands_smoke.csv" : "sej25_lamtc_cands.csv")
+path = joinpath(OUTDIR, SMOKE ? "sej25_lamtc_cands_smoke.csv" : "sej25_lamtc_cands$(DESIGN_SFX).csv")
 isfile(path) && error("refusing to overwrite $path")
 CSV.write(path, rows)
 @printf("wrote %s (%d rows) in %.0fs\n", path, nrow(rows), time() - t0)
