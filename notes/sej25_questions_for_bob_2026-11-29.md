@@ -91,3 +91,26 @@ process answers into a net; A4 to how the tails beyond the elicited 5th and 95th
 ## Files read
 - `ICE_SHEET_SEJ_elicitation_instrument.pdf` and `2025 SEJ Elicitation Responses Process Drivers.csv` (Zenodo
   23543612; md5 match), in `data/sej2025/instrument/` and `data/sej2025/process_drivers/`.
+
+## Review of Marcus's draft email (2026-11-29, later): facts checked against the files and the repo
+- **The repo** is github.com/bobkopp/ice-sheet-sej-2025 (owner Bob Kopp, created 2026-06-24, last push 2026-11-17; the
+  recent commits are Liz Davis's). "Davis, 2026-10-26" is the header date of the FACTS2 pick script. The repo now also
+  carries CMIP7 variants of the pick and trajectory scripts (`01B_…CMIP7…`, `03B_…CMIP7…`), after Zenodo v1 (10-21).
+- **A3, sharpened from the repo code.** `scripts/interpolation/inputs/core_imbie_helpers.py` loads IMBIE 2023 (IMBIE3,
+  E / W / G, 1979–2023), fits a quadratic to 4-yr means, and gives the value and slope at the last observation as the
+  "historical boundary" of the annual trajectories; `reference_shifts_from_core_2005` converts 2005-referenced SEJ values
+  to 1995–2014. So IMBIE anchors the FACTS2 trajectories, while the 2100 / 2200 / 2300 marginals in the Zenodo file
+  still give P(AIS < 0) = 0.355 / 0.312 / 0.299 at 2100 (2 / 3.5 / 5 °C). Question: was the present-day imbalance used
+  in building the marginals themselves?
+- **Negative discharge, by sheet** (fraction of samples; minimum): Greenland 0.009–0.045 in every scenario × year (min
+  −100 mm); East Antarctica only at 5 °C, 0.011 / 0.022 / 0.026 at 2100 / 2200 / 2300 (min −540 mm); West Antarctica
+  none. Every cell's 5th percentile of discharge is positive, so all negatives are beyond the elicited 5th percentile.
+- **Snowfall.** AIS accumulation median −583 / −588 / −617 mm at 2100 (+6 % from 2 to 5 °C), but its 5th percentile
+  (largest gain) −895 / −1213 / −1545 (+73 %); at 2300 medians +7 %, 5th percentiles −3220 / −3930 / −4490 (+39 %).
+  P(net AIS gain) falls with warming (2100: 0.355 / 0.312 / 0.299; 2300: 0.267 / 0.143 / 0.116), so the gain probability
+  is largest where the snowfall tail is smallest.
+- **12a, sharpened.** At 5 °C the SEJ's 5th / 25th / 50th / 75th / 95th percentiles reach 0.36 / 0.35 / 0.44 / 0.58 /
+  0.58 of their 2100–2300 rise by 2200; every DAIS draw reaches 0.50–0.515. The test 2a miss is mostly between the 5th
+  and 25th percentiles (0.044 of the 0.20 target), less in the upper bins.
+- **Baselines** are answered in the instrument (p. 7): GSAT vs 1850–1900; ice relative to AR6 1995–2014, zero in 2005.
+- **L27's Antarctic likelihood term is Frederikse 2020's AIS component;** IMBIE-2026 is out-of-sample in the GMD draft.
