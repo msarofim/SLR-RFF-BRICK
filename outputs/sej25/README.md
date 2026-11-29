@@ -15,6 +15,8 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | test 2a candidates | `julia/sej25_lamtc.jl` → `sej25_lamtc_cands{,_n500k40,_n125k160}.csv` (ignored; regenerable) |
 | test 2a inversion + its gate | `python/sej25_pi_lamtc.py` → `sej25_pi_{fit,params}.csv` (+ `pi_n500k40/`, `pi_n125k160/`); `python/test_sej25_ipf.py` |
 | questions for Bob Kopp | `notes/sej25_questions_for_bob_2026-11-29.md` |
+| test 2b component (finite reservoir R0, lagged onset tau) + its gates | `julia/antarctic_icesheet_resv_component.jl`; `julia/sej25_resv_gate.jl` |
+| test 2b candidates (four arms on shared draws) | `julia/sej25_resv.jl` → `sej25_resv_cands_n125k480_c*of6.csv` (ignored; regenerable) |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
@@ -69,3 +71,27 @@ observational fit is untouched; `joint` also reweights rows. Three candidate den
   2200–2300); DAIS's fast dynamics is a constant rate once it starts, so it cannot. That cell is also what keeps the
   all-cells `lt_only` fit from converging (worst bin 0.054 at 160 per row). A structural limit on response timing,
   not sampling.
+
+## Test 2b (2026-11-29, PRE-REGISTERED before the run): can a finite reservoir or a lagged onset fix the 5 °C timing?
+**Why.** In test 2a's held-out fit (125 rows × 160) every DAIS draw at 5 °C reaches 50–51.5 % of its 2100–2300 rise
+by 2200, because the fast-dynamics rate is constant after onset. The SEJ's 5th and 25th percentiles reach about 36 %,
+its 75th and 95th about 58 %. Most of the missing weight is between the SEJ's 5th and 25th percentiles at 2200 (0.044
+against 0.20); the bins above the median are short by less (0.151 against 0.20 in the 75–95 bin).
+**Terms** (`antarctic_icesheet_resv_component.jl`, a flagged fork of the magdep component): a finite reservoir R0,
+rate λ(1 − F/R0), which makes post-onset paths concave; and a first-order lag τ on the onset trigger, which lets onset
+come after GMST stops rising in 2100 and makes those paths convex. R0 = ∞ and τ = 0 reproduce stock DAIS bit for bit
+(gate `[IDENT]`, 96/96 runs incl. 86 firing; mutations R0 = 1e6 and τ = 20 yr fail it; the two closed forms hold to
+1e-14 and fail under mutation; 1850–2025 unchanged for draws that do not fire by 2025).
+**Design.** 125 L27 rows × 480 box candidates (λ logU 1e-3–0.2 m/yr, T_crit U −18 to −12 °C, R0 logU 0.3–50 m SLE,
+τ logU 3–300 yr; seed 20261201), each run in four arms on the same draws: control (stock), resv, lag, both. Inversion
+as in test 2a, per arm, with the SEJ truncated and binned identically in every arm. Choices made here, open: the
+reservoir is drawn down only by the fast-dynamics term; the lag smooths the surface-temperature trigger (the ocean
+temperature inputs on the SEJ paths are SSP stand-ins); the R0 and τ boxes; the term still switches off below T_crit.
+**Predictions (from the bin diagnosis above):**
+1. Control reproduces test 2a: held-out 5 °C / 2200 worst bin error ≥ 0.15, the 5–25 % bin under-filled.
+2. Resv alone improves the upper bins but leaves the 5–25 % bin below 0.10 (of 0.20): concave paths cannot put a draw
+   low at 2200 that is not also low at 2300.
+3. Lag fills the 5–25 % bin. Whether it also fixes the upper bins is open.
+**Success line (per arm, `lt_only_heldout2200`, same candidate set):** the worst bin error over all three 2200 cells is
+at most the larger of the control's held-out 2200 errors at 2 and 3.5 °C (an ordering between measured quantities; no
+invented tolerance). The verdict must hold at half the density (candidates k ≤ 240 of the same run).
