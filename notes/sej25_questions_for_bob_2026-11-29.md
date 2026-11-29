@@ -39,6 +39,12 @@ SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 199
 9. **Double counting.** The experts know IMBIE and the paleo record, and Ladrillo is calibrated to both. A joint
    likelihood (observations × SEJ) counts them twice. Options: the SEJ as the prior and observations as the likelihood
    (Fuller, Wong & Keller 2017); a tempered SEJ term; or restricting the SEJ term to post-2100 targets. Bob's view?
+9b. **Likelihood or target distribution?** Using the SEJ density of the model's output as a likelihood
+    (as Fuller et al. 2017 did) gives a posterior whose projections are the prior's projection density times the
+    SEJ density. Those match the SEJ only if the prior's projections are flat. Probabilistic inversion, or Bayesian
+    melding (dividing by the prior's projection density), targets the SEJ marginals themselves. Which does Bob intend
+    by "probabilistic inversion onto Ladrillo", and how should it combine with the observational likelihood? Also, which
+    SEJ decision maker is in the Monte Carlo file (performance-weighted or equal-weight)?
 10. **Which targets.** DAIS has one Antarctic ice volume (no EAIS/WAIS split) but separate accumulation and discharge
     terms. Total AIS only, or process level too? All nine scenario × year cells?
 11. **When the model cannot reach the SEJ.** L27 has no draw below the SEJ's AIS 5th percentile under SSP2-4.5 at 2100,
