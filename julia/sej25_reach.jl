@@ -13,7 +13,7 @@
 ##          standardised MvNormal of outputs/paleo_geo_prior_ton.csv with hard bounds), lambda/T_crit
 ##          as joint rows of outputs/paleo_fastdyn_draws.csv
 ##   wide   as prior, but lambda log-uniform on LAM_WIDE, T_crit uniform on TCRIT_WIDE and kappa
-##          (snowfall sensitivity) uniform on KAPPA_WIDE, independently. A DESIGN for reachability,
+##          (snowfall sensitivity, at FIXED present-day precipitation) uniform on KAPPA_WIDE, independently. A DESIGN for reachability,
 ##          not a prior: slice it afterwards (inside / outside the paleo range, etc.).
 ##
 ## CLIMATE: FaIR mean GMST (HIST_TAG) through HIST_END, then linear through the SEJ anchors, flat
@@ -113,7 +113,13 @@ function draw_ais!(rng, row; wide::Bool)
             break
         end
     end
+    # u = log P0 + kappa * TBAR_ANT is log precipitation at the historical mean Antarctic temperature (the
+    # kernel derives log P0 = u - kappa * TBAR_ANT). It is fixed HERE, from the prior draw of (log P0, kappa).
+    row["ais_precip_u"] = row["_logP0"] + row["antarctic_kappa"] * LADRILLO_TBAR_ANT
     if wide
+        # KAPPA_AT_FIXED_LEVEL: widen kappa as a SENSITIVITY at fixed present-day precipitation (u held).
+        # Re-deriving u from the new kappa (the first version, quarantined 20261129_sej25_wide_kappa_level) also
+        # moved the precipitation LEVEL by up to exp(0.085 * 18) ~ 4.6x, because T_ant is absolute (~ -18 C).
         row["antarctic_kappa"] = rand(rng, Uniform(KAPPA_WIDE...))
         row["antarctic_lambda"] = exp(rand(rng, Uniform(log.(LAM_WIDE)...)))
         row["antarctic_temp_threshold"] = rand(rng, Uniform(TCRIT_WIDE...))
@@ -122,8 +128,6 @@ function draw_ais!(rng, row; wide::Bool)
         row["antarctic_lambda"] = pfd.antarctic_lambda[j]
         row["antarctic_temp_threshold"] = pfd.antarctic_temp_threshold[j]
     end
-    # the kernel derives log P0 = u - kappa * TBAR_ANT; set u so it recovers the drawn log P0
-    row["ais_precip_u"] = row["_logP0"] + row["antarctic_kappa"] * LADRILLO_TBAR_ANT
     row
 end
 function make_ensemble(rng, n; wide)
@@ -196,7 +200,7 @@ commit = try readchomp(`git -C $LADRILLO_REPO rev-parse --short HEAD`) catch; "u
 rows.provenance .= "$SCRIPT @ $commit | seed $SEED (Xoshiro; prior and wide ensembles, drawn in that order after L27) | " *
     "L27 = $(basename(POST_PATH)) thinned to $NTHIN, paleo lambda/T_crit attached ($LADRILLO_V11_PROV), gamma paleo median | " *
     "prior = $(basename(PRIORS_CSV)) truncated normals + $(basename(GEO_FILE)) joint MvNormal, lambda/T_crit joint rows of " *
-    "$(basename(LADRILLO_PALEO_DRAWS)) | wide = prior with lambda logU$(LAM_WIDE), T_crit U$(TCRIT_WIDE), kappa U$(KAPPA_WIDE) | " *
+    "$(basename(LADRILLO_PALEO_DRAWS)) | wide = prior with lambda logU$(LAM_WIDE), T_crit U$(TCRIT_WIDE), kappa U$(KAPPA_WIDE) at fixed u = log P0 + kappa TBAR_ANT (present-day precipitation) | " *
     "GMST $HIST_TAG FaIR mean to $HIST_END then linear through SEJ anchors $(sort(collect(SEJ_ANCHORS))) (1850-1900 frame), flat after 2100 | " *
     "OHC per scenario $(sort(collect(OHC_TAG))), sensitivity $(OHC_SENS) on L27 | stock DAIS, LWS $(LWS_MODE) | " *
     "mm SLE rel $REF_YEAR in the model's 57 m / V1850 conversion; cum_7923_cm in cm | julia $(VERSION)"
