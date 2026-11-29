@@ -1,0 +1,56 @@
+# Questions for Bob Kopp on the SEJ 2025 data and an inversion onto Ladrillo (draft list, 2026-11-29)
+
+Working list for Marcus's email; the wording of the email is Marcus's. Each question carries the measurement that
+prompted it. Sources: `data/sej2025/README.md`, `outputs/sej25/sej25_marginals.csv` and `sej25_dependence.csv`
+(script `python/sej25_marginals.py`), Ladrillo L27 projection draws (`Ladrillo/outputs/projections/joint_draws_*.csv`).
+SEJ values are mm SLE in the Zenodo file; Ladrillo values are cm relative to 1995–2014.
+
+## A. Reading the SEJ file
+
+1. **Year codes and reference year.** Is the `_22` column 2200? The FACTS2 pick script lists the endpoints as
+   2100 / 2200 / 2300, while the repo README quotes 2150. And what is the reference year of the cumulative values (2000)?
+2. **Accumulation, discharge, runoff: gross fluxes or changes?** Their medians grow nearly linearly with time at about
+   present-day gross magnitudes (EAIS accumulation, 2 °C: −314 / −656 / −980 mm at 2100 / 2200 / 2300; Greenland
+   discharge 143 mm by 2100 ≈ 520 Gt/yr). Were they elicited as gross rates at the target years, as cumulative amounts,
+   or as changes from a reference?
+3. **Is the net conditioned on the observed imbalance?** The net spread equals the spread of the gross fluxes combined
+   with their weak correlation (A–D Spearman −0.25 EAIS, −0.20 WAIS; EAIS 2 °C 2100: sd A 91, D 105, R 20 mm ⇒ 122 mm,
+   measured 124). That gives P(AIS < 0) = 0.355 at 2100 under 2 °C (0.30 under 5 °C; 0.12–0.27 at 2300). Was the
+   present-day net imbalance (IMBIE) imposed anywhere?
+4. **Tails beyond the elicited quantiles.** 2–4.5 % of discharge samples are negative (Greenland in every scenario;
+   EAIS 5 °C 2300 down to −540 mm), which gross discharge cannot be. Are the tails the classical model's intrinsic-range
+   overshoot? Which quantiles were elicited (5 / 50 / 95)? An inversion should target the elicited quantiles, not the tails.
+5. **Dependence.** Every scenario × year column is sampled independently (max |Spearman| 0.012); the time coupling is
+   added in FACTS2 stage 02. Was any dependence across years or scenarios elicited that the file does not carry?
+6. **Snowfall response to warming.** Median AIS accumulation barely depends on the warming level (2100: −583 / −588 /
+   −617 mm at 2 / 3.5 / 5 °C; 2300: −1772 / −1794 / −1904), about 6–7 % from 2 to 5 °C, while median discharge rises
+   (2300: 2171 / 2870 / 3750). Is that low snowfall sensitivity the experts' view? It bears directly on whether a
+   snowfall-gain term in DAIS is what the SEJ supports.
+7. **Scenario paths.** Confirm the GSAT paths the experts saw (0.7 °C in 2000, 1.2 in 2020, 1.7 / 2.0 / 2.5 in 2050,
+   2.0 / 3.5 / 5.0 in 2100, flat to 2300) and their baseline (1850–1900?).
+
+## B. Inverting the SEJ onto Ladrillo
+
+8. **The λ paleo constraint.** Ladrillo's fast-dynamics rate λ has a paleo prior (DAISfastdyn ensemble) that in
+   practice rests on the Last Interglacial alone; the other three paleo constraints are inert. MICI-scale rates need λ
+   above the paleo maximum. [TEST 1 NUMBER: share of the SEJ 5 °C / 2300 AIS distribution DAIS can reach with λ inside vs
+   outside the paleo range.] Should the SEJ supersede the LIG constraint on λ, or multiply with it? The experts
+   presumably weighed the LIG evidence too.
+9. **Double counting.** The experts know IMBIE and the paleo record, and Ladrillo is calibrated to both. A joint
+   likelihood (observations × SEJ) counts them twice. Options: the SEJ as the prior and observations as the likelihood
+   (Fuller, Wong & Keller 2017); a tempered SEJ term; or restricting the SEJ term to post-2100 targets. Bob's view?
+10. **Which targets.** DAIS has one Antarctic ice volume (no EAIS/WAIS split) but separate accumulation and discharge
+    terms. Total AIS only, or process level too? All nine scenario × year cells?
+11. **When the model cannot reach the SEJ.** L27 has no draw below the SEJ's AIS 5th percentile under SSP2-4.5 at 2100,
+    2150 or 2300 (L27 minimum +2.3 / +3.5 / +6.7 cm). If an observation-constrained DAIS cannot produce a 36 % chance of net
+    Antarctic gain by 2100, should the inversion report the conflict and stop, or let the SEJ pull against IMBIE?
+12. **Pulse timing.** The SEJ fixes levels at three dates under three flat-after-2100 warming levels. The timing of a
+    pulse response, and so the CO2-vs-CH4 difference, would come from DAIS's structure. Do the process-driver questions
+    hold any information on response timescales that could constrain timing?
+13. **Greenland.** Same exercise for Ladrillo's Greenland module? L27 GIS under SSP2-4.5 at 2300 is 17.9 cm
+    (11.5–40.7) against the SEJ's 77 (−17 to 234), not like-for-like.
+14. **Citation and timing.** When will the SEJ manuscript be citable (for a GMD revision or a short note)?
+
+## Files that would answer A1–A4 and A7 (not downloaded; needs Marcus's OK)
+- `ICE_SHEET_SEJ_elicitation_instrument.pdf` (570,979 bytes) and `2025 SEJ Elicitation Responses Process Drivers.csv`
+  (8,466 bytes), same Zenodo record.
