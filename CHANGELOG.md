@@ -1,3 +1,19 @@
+## 2026-11-29e — SEJ test G1: can Ladrillo's Greenland module reach the SEJ's Greenland distributions?
+
+**Marcus 11-29:** "run the Greenland reachability test". Findings: `outputs/sej25/README.md` (test G1).
+- `julia/sej25_gis_reach.jl`: L27 (2,000) and the coded Greenland priors (10,000, wedge by rejection), each with the
+  tap off and as shipped, plus a tap design (10,000: onset 1.5–5 K, V 0.25–7.42 m, τ 100–5000 yr) on the SEJ paths.
+  102,000 runs, none failed, 3.5 min on 4 local processes (Torch not needed). Record screen: IMBIE 2026 Greenland
+  1979–2023, 1.816 ± 0.13 cm, ±3σ. `python/sej25_gis_reach_summary.py` (recomputes the screen centre from the IMBIE file).
+  Expectations E1–E4 written into the README after the 20-draw smoke run, before the full run.
+- No draw gains mass at any horizon (the SEJ's 5–13 % net-gain mass lies below all of them). At 2 °C, 72–76 % of the
+  SEJ lies above every L27 draw. The prior reaches the SEJ's 2100 middle only with a 1979–2023 loss of at least 4.3 cm
+  (IMBIE 1.82). A tap with onset 1.5–1.8 K reaches the SEJ; 2.2 % of design draws sit inside its interquartile range
+  at 2300 in all three scenarios. The shipped tap moves the 5 °C / 2 °C ratio at 2300 from 2.39 to 3.60 (SEJ 1.81).
+- **Tried and changed:** the first smoke run printed an Info line per draw from `update_gis3_tap!` (a scenario that
+  never reaches the onset); wrapped the setter in a Warn-level logger before the full run.
+- Reproducibility: all four draws files and all four summaries byte-identical on a full rerun.
+
 ## 2026-11-29d — SEJ 2025: barriers to a joint observation + SEJ calibration; second review of the Bob email
 
 **Marcus 11-29:** read handoff 2026-11-29c; what are the key barriers to combining observations with the SEJ to

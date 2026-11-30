@@ -19,6 +19,8 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | test 2b candidates (four arms on shared draws) | `julia/sej25_resv.jl` → `sej25_resv_cands_n125k480_c*of6.csv` (ignored; regenerable) |
 | test 2b inversion | `python/sej25_pi_resv.py` → `pi_resv_n125k480/sej25_pi_{fit,params}.csv` (+ weights, ignored) |
 | exact-feasibility check (LP), tests 2a and 2b | `python/sej25_lp_feasibility.py` → `pi_resv_n125k480/sej25_lp_feasibility.csv` |
+| test G1 driver (Greenland reachability) | `julia/sej25_gis_reach.jl` → `sej25_gis_reach_draws_*.csv` (ignored; regenerable) |
+| test G1 summary | `python/sej25_gis_reach_summary.py` → `sej25_gis_reach_{summary,sep,joint,tails}.csv` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
@@ -179,3 +181,25 @@ The Greenland analogue of test 1 (Marcus 11-29: "run the Greenland reachability 
   E2: under the record screen, more than a quarter of the SEJ's 2 °C / 2100 distribution lies above every prior draw.
   E3: reaching the SEJ's 2 °C / 2300 median needs a tap onset below 2 °C (only those can fire on that path).
   E4: few or no design draws sit inside the SEJ's 25–75 % range at 2300 in all three scenarios at once.
+- **Results** (`sej25_gis_reach_{summary,sep,joint,tails}.csv`; 102,000 runs, none failed, 3.5 min on 4 local processes;
+  record screen passes 1,982 of 2,000 L27 draws, 1,207 of 10,000 prior draws, 9,910 of 10,000 design draws; a full rerun gave byte-identical draws files and summaries).
+  - **E1 holds.** No draw in any ensemble, screened or not, has a cumulative net below zero at any horizon. The SEJ's
+    net-gain mass (P 0.05–0.13) lies below every draw; with the small positive values below the minimum, 8–18 % of each
+    SEJ cell lies below every L27 draw.
+  - **At 2100 the gap comes from the record (E2 holds).** L27 at 2 °C: medians 62 / 107 / 133 mm (2100 / 2200 / 2300)
+    against the SEJ's 155 / 350 / 651; 73 / 72 / 76 % of the SEJ lies above every L27 draw (55–76 % over all nine cells, tap off).
+    The shipped tap only changes 5 °C after 2100 (2300: 318 → 479 mm, SEJ 1180). Unscreened, the prior reaches the
+    SEJ's 2100 middle (1.7 % of the 2 °C / 2100 SEJ above every draw), but each of the 1,580 prior draws reaching its
+    median loses at least 4.3 cm over 1979–2023 (5–95 %: 5.4–13.2) against IMBIE's 1.82 ± 0.13. Record-screened, 73 % lies
+    above every prior draw. Context: the instrument's Greenland baseline rates (650 / −500 / −470 Gt/yr) imply a net
+    loss of 0.88 mm/yr, against IMBIE 2026's 0.69 mm/yr over 2005–2023; L27's 2005–2100 mean at 2 °C is 0.65 mm/yr.
+  - **A low, fast tap reaches the SEJ (E3 holds).** Every design draw above the SEJ's 2 °C / 2300 median has an onset
+    ≤ 1.89 K; above its 2 °C / 2100 median, onset ≤ 1.79 K and τ ≤ 221 yr. 222 design draws (2.2 %) sit inside the SEJ's
+    25–75 % range at 2300 in all three scenarios at once (E4: few): onset 1.51–1.82 K (5–95 %), V 0.7–7.1 m (median 3.3),
+    τ 157–1234 yr (median 608), ψ = 100 V/τ 0.29–0.91 cm/yr (median 0.57; shipped cell 0.71). Their onsets crowd the
+    design floor (1.5 K, chosen to keep the tap out of the record), so the box edge bounds them from below.
+  - **Warming dependence.** SEJ median ratio 5 °C / 2 °C: 1.52 / 2.15 / 1.81 at 2100 / 2200 / 2300. L27: 1.98 / 2.43 /
+    2.39 with the tap off and 1.98 / 2.88 / 3.60 with the shipped tap; per draw, L27's 5–95 % range at 2100 (1.71–2.28)
+    excludes 1.52. The shipped tap moves the 2300 ratio away from the SEJ's.
+  - **Time profile.** At 2 °C, L27 adds 26 mm over 2200–2300 (median) and the SEJ 301 mm: on a flat path the module's
+    commitment is nearly reached by 2200, while the experts' median keeps losing about 3 mm/yr.
