@@ -1,3 +1,17 @@
+## 2026-11-30d — The SEJ supplement: support rule, 101-point marginals, Table S9 dependence check, Table S12 coupling
+
+Marcus downloaded the supplement (`data/sej2025/preprint/2025_sej_ms_preprint_si.pdf`). Findings in `outputs/sej25/README.md`
+("From the supplement") and the Liz Davis questions in `notes/sej25_questions_for_bob_2026-11-29.md`.
+- Text S2 states runoff and discharge are kept non-negative; the file floors only WAIS.
+- Each process marginal is a 101-point percentile grid (75 of 81 columns exactly 101 levels), so about 1 % of draws sit at
+  each end of the support.
+- `python/sej25_dependence_vs_s9.py`: seven cells reproduce Table S9 (2018-elicited, 5 °C / 2100 only) within 0.05; 5 °C /
+  2100 (Greenland accumulation's row) and 3.5 °C / 2300 (WR–ED) depart. The 0.02 tolerance, set from the table's rounding
+  and sampling before the run, passes no cell; it was left as set. A relabelling test found no swap that fits better.
+- Table S12: FACTS2's across-year coupling is model-derived (DeConto 2021, fitted ISMIP6); "correlation from the Monte
+  Carlo samples" can mean the Zenodo file (S9 only) or FACTS2's trajectories (S9 + S12). Flagged for Marcus / Bob.
+- A first draft of the README quoted GrIS 5 °C 2100–2300 as 0.73 (the 2050–2300 row); corrected to 0.97 before commit.
+
 ## 2026-11-30c — Bob Kopp's reply: the SEJ preprint read, the elicited-percentile LP, and the Monte Carlo tails
 
 **Bob 11-30** (Marcus pasted it): build on the new SEJ (ESSOAr preprint), fit the elicited percentiles rather than the

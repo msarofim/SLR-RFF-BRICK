@@ -50,9 +50,11 @@ repo README's cm values (e.g. `SLR2_21` 230 [−164, 755] mm ↔ 23 [−16, 76] 
 - `preprint/kopp2026_sej_preprint_v1.pdf`: Kopp, Bamber, Oppenheimer, Davis, Nane, Cooke, Aspinall and 13 expert
   co-authors, "Structured expert judgement projections of the ice-sheet contribution to future sea-level rise", ESS Open
   Archive preprint v1, posted 2026-11-06, doi 10.22541/essoar.15011810/v1 (Earth's Future collection; not peer reviewed).
-  47 pages; md5 `c2f19ae48692c6291256bcb645a48bb1`. Downloaded through Chrome (the site blocks scripted fetches). The
-  supplement (`2025_sej_ms_preprint_si.pdf`, 24.58 MB, same page) did not download; Text S5 / Table S9 (dependence) and
-  Table S12 (temporal correlation) are in it.
+  47 pages; md5 `c2f19ae48692c6291256bcb645a48bb1`. Downloaded through Chrome (the site blocks scripted fetches).
+- `preprint/2025_sej_ms_preprint_si.pdf`: the supplement (175 pages; 25,777,386 B; md5 `a5e5a43c3de224912f84457dd147295d`),
+  downloaded by Marcus 2026-11-30. Text S2 (combining experts; support = all answers + ~10 %, "compliant with physical
+  constraints", runoff and discharge non-negative), S3 (DM choice), S5 + Table S9 (dependence), S8 + Table S12 (temporal
+  coupling and scenario assignment).
 - `expert_panels/2025_SEJ_Icesheets_Calibration_Panels.xlsx` (Zenodo name with spaces; 106,498 B; md5
   `fe7096edca7a1ad206852651d9e9efda`, matches Zenodo): per-expert 5 / 50 / 95 answers to the 13 calibration and the target
   items, plus Excalibur scoring blocks (SA, information, unnormalised weights; DM "I0.1", item weights, α 0.1).
@@ -63,3 +65,7 @@ repo README's cm values (e.g. `SLR2_21` 230 [−164, 755] mm ↔ 23 [−16, 76] 
 - `temporal_correlation/`: `DeConto 2021 EAIS and WAIS Temporal Correlation.zip` (3,507 B, md5 `e277e7ec…`) and
   `FittedISMIP GrIS Temporal Correlation.zip` (3,898 B, md5 `26ba9c7e…`), both matching Zenodo; FACTS2's model-derived
   time coupling (preprint section 2.5.1, Table S12). Not extracted.
+- **Format fact (measured 2026-11-30):** 75 of the 81 process columns take exactly 101 distinct values in near-equal
+  shares (370–615 samples each; the other six 81–100, merged by rounding): each marginal is a 101-point percentile grid
+  (0th–100th), so about 1 % of the samples sit exactly at each end of the support. Net and total columns are sums
+  (about 3,000–5,000 distinct values).

@@ -26,6 +26,7 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | SEJ Antarctic gain draws by sheet and process | `python/sej25_ais_gain_decomp.py` → `sej25_ais_gain_decomp.csv` |
 | SEJ preprint, expert answers, temporal-correlation inputs | `data/sej2025/preprint/`, `data/sej2025/expert_panels/`, `data/sej2025/temporal_correlation/` (notes in `data/sej2025/README.md`) |
 | LP at the elicited 5 / 50 / 95 only | `python/sej25_lp_elicited.py` → `pi_resv_n125k480/sej25_lp_elicited.csv`, `log_sej25_lp_elicited.txt` |
+| within-cell dependence vs the preprint's Table S9 | `python/sej25_dependence_vs_s9.py` → `sej25_dependence_vs_s9.csv` |
 | Monte Carlo tails vs the classical model's intrinsic range | `python/sej25_overshoot_check.py` → `sej25_overshoot_check.csv`, `log_sej25_overshoot_check.txt` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/`, `outputs/quarantine/20261130_sej25_overshoot_missing_code/` |
 
@@ -344,3 +345,26 @@ edges with the record-allowed masses. Gates: [NEG] on each set; L1 ≥ 2 × the 
   dependence across horizons or scenarios (|Spearman| ≤ 0.012) to inform that choice.
 - No Ladrillo output matches an elicited item: DAIS has one Antarctic volume, and the Greenland module is net only. Their
   targets have percentiles only through the 2018 dependence in the samples, which is what Bob's suggestion supplies.
+
+### From the supplement (2026-11-30, later; `data/sej2025/preprint/2025_sej_ms_preprint_si.pdf`)
+- **Support rule (Text S2):** all experts' answers plus an analyst factor, typically 10 %, "compliant with physical
+  constraints (for example, runoff and discharge must be non-negative)". The file applies the floor to WAIS only. EAIS and
+  Greenland discharge and runoff keep their negative levels (EAIS discharge at 5 °C / 2300: −540, −371, −146 mm, 2.6 % of
+  draws).
+- **Format:** each process marginal is a 101-point percentile grid (75 of 81 columns have exactly 101 distinct values in
+  near-equal shares), so about 1 % of the draws sit exactly at each end of the support.
+- **Dependence (Text S5, Table S9):** elicited in 2018 for 5 °C / 2100 only, as rank correlations among eight processes
+  (WD, EA, GR, ED, WA, WR, GD, GA; EAIS runoff is not among them), and used for every cell. `python/sej25_dependence_vs_s9.py`:
+  seven cells reproduce S9 within 0.05 (mean |diff| 0.01; none within the 0.02 set from the table's rounding and
+  sampling). Two cells depart. At 5 °C / 2100, the elicitation cell, Greenland accumulation's row differs: GA–WA −0.15
+  against +0.22, GA–EA 0.07 against 0.20, GA–GR −0.16 against −0.27. At 3.5 °C / 2300, WR–ED is 0.19 against 0.35. Both are
+  smooth across deciles; no pairwise relabelling fits better. EAIS runoff is independent of the other processes
+  (|Spearman| ≤ 0.012).
+- **Temporal coupling (Text S8, Table S12):** FACTS2 rank-matches whole cells across 2050 / 2100 / 2200 / 2300 to Gaussian-copula
+  targets from DeConto et al. 2021 (Antarctica) and fitted ISMIP6 (Greenland), separately per warming level, preserving the
+  marginals and the within-year dependence. Target rank correlations 2100–2300: EAIS 0.88 / 0.76 / 0.76, WAIS 0.81 / 0.78 /
+  0.47, GrIS 0.84 / 0.89 / 0.97 at 2 / 3.5 / 5 °C. These are model-derived. A Ladrillo draw has one parameter set across
+  all horizons, so its own 2100–2300 rank correlation is set by DAIS.
+- **"Correlation from the Monte Carlo samples" has two readings.** The Zenodo file carries Table S9 only (within a cell).
+  FACTS2's coupled trajectories (Bob's repo) add Table S12 across years. Using the second as a target would make
+  DeConto 2021's time structure part of the calibration.

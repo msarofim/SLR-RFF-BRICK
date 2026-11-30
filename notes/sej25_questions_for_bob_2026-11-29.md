@@ -192,4 +192,14 @@ Answered by the preprint and the Zenodo expert workbook (details in `outputs/sej
 1. Are the DM's per-item 5 / 50 / 95 (the Excalibur output) available? The record has the expert answers only.
 2. The workbook's tab names are swapped against the answer blocks (tab "GrIS" holds WAIS / EAIS answers). What are the
    495 unlabelled rows below the expert rows in tab "AIS"?
-3. Why are WAIS discharge and runoff floored at zero while EAIS and Greenland keep negative gross fluxes?
+3. Why are WAIS discharge and runoff floored at zero while EAIS and Greenland keep negative gross fluxes? SI Text S2 says
+   the support was made "compliant with physical constraints (for example, runoff and discharge must be non-negative)".
+4. (From the SI, added later 11-30.) Two cells depart from Table S9: at 5 °C / 2100, the cell where the 2018 dependence
+   was elicited, Greenland accumulation's correlations differ (GA–WA −0.15 vs +0.22, GA–EA 0.07 vs 0.20); at 3.5 °C / 2300,
+   WR–ED is 0.19 vs 0.35. The other seven cells reproduce S9 within 0.05. Was a different structure used there?
+5. EAIS runoff is not in Table S9 and is independent of every other process in the file. Intended?
+
+**Which "Monte Carlo samples" did Bob mean for the correlation structure?** The Zenodo file carries only the 2018
+within-cell dependence (Table S9). FACTS2's coupled trajectories (Bob's repo) add the across-year dependence of Table S12
+from DeConto et al. 2021 / fitted ISMIP6 (2100–2300 WAIS rank correlation 0.81 at 2 °C, 0.47 at 5 °C). Targeting the
+second would make that model-derived time structure part of a Ladrillo calibration. Worth asking Bob before building.
