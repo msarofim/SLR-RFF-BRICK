@@ -158,3 +158,24 @@ residual in every arm. Minimum total misplaced probability mass (counted twice: 
 - **For pulse work:** the SEJ file has independent marginals per year and per scenario, so it does not constrain
   per-draw timing. Whether a pulse shifts an onset date or depletes a reservoir has to come from structure or from
   the experts (Bob list 12a, revised).
+
+## Test G1 (2026-11-29, Greenland): which SEJ Greenland values can Ladrillo's Greenland module produce?
+The Greenland analogue of test 1 (Marcus 11-29: "run the Greenland reachability test"). Driver
+`julia/sej25_gis_reach.jl` → `sej25_gis_reach_draws_*.csv` (ignored; regenerable); summary
+`python/sej25_gis_reach_summary.py`. Same SEJ paths, reference year and units as test 1 (GrIS net, mm SLE rel 2005).
+- **Ensembles:** L27 (2,000 draws) and the Greenland priors as coded in the L27 calibration (10,000; truncated normals,
+  `gis_slow_w` flat, the `--gis-ordered` wedge by rejection), each with the volume tap OFF and as SHIPPED (onset 4.69 K,
+  V 5.64 m, τ 800 yr); and `tapwide` (10,000): L27 rows with the tap drawn from a design box (onset U(1.5, 5.0) K
+  global, V U(0.25, 7.42) m, τ log-U(100, 5000) yr), in the shipped form (2-stage cascade, whole sheet, ramp 1 K).
+  Seed 20261130.
+- **Record screen:** Greenland Dec 1978 → Dec 2023 within ±3σ of IMBIE 2026 (1.816 cm, σ 0.13 cm = IMBIE's cumulative
+  uncertainty at 2023; `data/observations/raw/imbie2026/imbie3_greenland_mm_partitioned.csv`). Crude, as in test 1.
+- **Comparison on the net only.** The SEJ's A / R / D are gross fluxes; the module's fast / slow channels are loss
+  anomalies, so a process comparison needs a baseline-balance convention (not chosen here). Fast / slow / tap are recorded.
+- **Expectations, written after the 20-draw smoke run and before the full run.** The smoke showed L27 (tap off) at
+  62 / 104 / 123 mm at 2 °C (2100 / 2200 / 2300) against the SEJ's medians 155 / 350 / 651, and the shipped tap inert
+  at 2 and 3.5 °C. E1: no record-passing draw has a cumulative net loss below zero after 2005 at any horizon (all
+  module parameters are non-negative and the paths never cool), so the SEJ's 5–13 % net-gain mass lies below every draw.
+  E2: under the record screen, more than a quarter of the SEJ's 2 °C / 2100 distribution lies above every prior draw.
+  E3: reaching the SEJ's 2 °C / 2300 median needs a tap onset below 2 °C (only those can fire on that path).
+  E4: few or no design draws sit inside the SEJ's 25–75 % range at 2300 in all three scenarios at once.
