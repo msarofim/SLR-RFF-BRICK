@@ -395,7 +395,8 @@ Antarctic total, rank correlation 2100–2200 / 2100–2300 / 2200–2300:
 | reservoir + lag fitted to the elicited 5 / 50 / 95 (joint; ESS 3,446) | 0.82 / 0.75 / 0.96 | 0.86 / 0.72 / 0.90 | 0.67 / 0.53 / 0.92 |
 | stock DAIS fitted to the six-bin targets (test 2b, joint; not converged) | 0.92 / 0.89 / 1.00 | 0.98 / 0.97 / 1.00 | 0.43 / 0.39 / 1.00 |
 
-(Rows-fixed fits differ from the joint ones by at most 0.06; all values in the CSV.)
+(Rows-fixed fits differ from the joint ones by at most 0.009 for stock DAIS on the elicited targets, 0.043 for
+reservoir + lag, and 0.069 for the non-converged six-bin stock fit; all values in the CSV.)
 - **Stock DAIS fitted to the elicited percentiles holds its draws' ranks more than the FACTS2 coupling at every warming
   level:** 2100–2300 at 0.91 / 0.97 / 0.84 against 0.87 / 0.81 / 0.68, and 2200–2300 at 1.00 against 0.95–0.96.
 - **Reservoir + lag fitted to the same targets is below the target at every warming level:** 0.75 / 0.72 / 0.53.
