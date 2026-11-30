@@ -23,7 +23,7 @@ B. DAIS (AIS net, mm SLE rel 2005; rank correlation is offset-free):
 Gates: [S12] reconstructed EAIS / WAIS / GrIS blocks equal Table S12's target column (typed in) within 0.0015 (3-decimal
 rounding + eigen floor); [SIM] the simulated copula's per-sheet temporal correlations equal R within 0.005 (sampling se
 ~0.002 at n = 200,000); [IPF-REPRO] recomputed six-bin ESS equal the stored test 2b ESS (sej25_pi_params.csv) within
-0.1 %; [CONV] every IPF converged (max dev < TOL).
+0.1 %; [CONV] every elicited-percentile IPF converged (max dev < TOL; the six-bin rerun is reproduction only).
 Seed SIM_SEED, applied immediately before the copula draw for each (warming, RHO_EW_2050); stamped in the output.
 Writes outputs/sej25/sej25_temporal_corr.csv. Run with `python -I`.
 """
@@ -267,10 +267,14 @@ def main():
         print(f"[IPF-REPRO] {a} {var}: ESS {ess:.2f} vs stored {ref:.2f}")
     if any(abs(e - r) / r > 1e-3 for _, _, e, r in repro):
         sys.exit("[IPF-REPRO] FAIL")
+    ## [CONV] applies to the elicited-percentile fits only. The six-bin rerun reproduces test 2b ([IPF-REPRO]); its stock-arm
+    ## fits cannot converge because the six-bin targets are infeasible for them (python/sej25_lp_feasibility.py, 11-29:
+    ## min L1 0.10). The first run gated all fits and stopped on those (2026-11-30, no output written); re-scoped here.
     for a, t, v, dev, sw in conv:
-        print(f"[CONV] {a} {t} {v}: max dev {dev:.2e} in {sw} sweeps (tol {TOL:g})")
-    if any(dev >= TOL for *_, dev, _ in conv):
-        sys.exit("[CONV] FAIL")
+        print(f"[CONV] {a} {t} {v}: max dev {dev:.2e} in {sw} sweeps (tol {TOL:g})"
+              + ("" if t.startswith("elicited") else "  (reproduction of test 2b; not gated)"))
+    if any(dev >= TOL for a, t, v, dev, _ in conv if t.startswith("elicited")):
+        sys.exit("[CONV] FAIL on an elicited-percentile fit")
 
     out = pd.DataFrame(rows)
     out["provenance"] = (f"python/sej25_temporal_corr.py @ {git_commit()} | Gaussianized-rank correlation (rank/(n+1), "
