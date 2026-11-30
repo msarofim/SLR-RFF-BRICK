@@ -1,3 +1,14 @@
+## 2026-11-30b — The SEJ's Antarctic net-gain draws by sheet and process
+
+**Marcus 11-30:** "Can you explain what is driving the SEJ tails showing Antarctic net gain? Is that more snowfall
+related than Greenland?" `python/sej25_ais_gain_decomp.py` (rerun byte-identical); findings in `outputs/sej25/README.md`.
+- Discharge carries 57–73 % of the move into Antarctic net gain, accumulation 22–36 %, runoff 2–9 %. P(gain) tracks
+  P(discharge below today's rate) in every cell (0.35 vs 0.40 at 2 °C / 2100; 0.12 vs 0.14 at 5 °C / 2300); the share of
+  draws with more snowfall than today stays at 60–72 %. Snowfall's share is larger than Greenland's after 2100 (22–36 %
+  vs 5–15 %) and similar at 2100.
+- The net = A + R + D check first used a fixed 20 mm tolerance and failed at E 5 °C / 2300 (94 mm); every row is within
+  the 3-significant-figure rounding bound, which the script now checks per row.
+
 ## 2026-11-30 — Test G1 checked against the SSP projections and the literature; the SEJ's Greenland gain draws by process
 
 **Marcus 11-30:** (a) "I am surprised by how much lower our median is than the SEJ median, given that our median was

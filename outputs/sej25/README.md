@@ -23,6 +23,7 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | test G1 summary | `python/sej25_gis_reach_summary.py` → `sej25_gis_reach_{summary,sep,joint,tails}.csv` |
 | G1 check against the SSP projections | `julia/sej25_gis_ssp_check.jl` → `sej25_gis_ssp_check.csv` |
 | SEJ Greenland gain draws by process | `python/sej25_gis_gain_decomp.py` → `sej25_gis_gain_decomp.csv` |
+| SEJ Antarctic gain draws by sheet and process | `python/sej25_ais_gain_decomp.py` → `sej25_ais_gain_decomp.csv` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
@@ -255,3 +256,26 @@ by process: shift = mean over gain draws minus mean over all draws, per process 
   so a snowfall sensitivity would be identified only through the net record, where loss has grown with warming. Test 1
   measured the Antarctic version (snowfall sensitivity up to 0.15 /K gave at most 39 mm of gain against a 5th percentile
   of −271 mm). Not built or run for Greenland.
+
+## The SEJ's Antarctic net-gain draws by sheet and process (2026-11-30)
+Marcus 11-30: "what is driving the SEJ tails showing Antarctic net gain? Is that more snowfall related than Greenland?"
+`python/sej25_ais_gain_decomp.py` → `sej25_ais_gain_decomp.csv` (rerun byte-identical). Same method as the Greenland
+split: gain = Antarctic total (E + W) below zero; shift = mean over gain draws minus mean over all draws. Net = A + R + D
+holds within the 3-significant-figure rounding bound in every row (up to 94 mm at E 5 °C / 2300, where discharge
+reaches 11,900 mm).
+- **Discharge carries most of the move into gain: 57–73 %** in every cell. Accumulation carries 22–36 %, runoff 2–9 %.
+  At 2 °C / 2100 the largest single shift is West Antarctic discharge (−97 mm), then East discharge (−59), West snowfall
+  (−44) and East snowfall (−38).
+- **Against today's rates** (instrument: WAIS 970 / −1070, EAIS 1075 / −1105 Gt/yr): 80–87 % of gain draws have more
+  snowfall than today's rate carried forward (median +20 % at 2 °C / 2100), and 55–82 % have less discharge (median
+  −11 %). Over all draws, 60–72 % have more snowfall than today's rate in every cell, and 14–40 % have less discharge.
+- **P(gain) follows P(discharge below today's rate)**: 0.35 / 0.40 (2 °C, 2100), 0.31 / 0.37, 0.27 / 0.36; at 5 °C
+  0.30 / 0.30, 0.16 / 0.15, 0.12 / 0.14. The snowfall share above today's rate barely moves with warming. P(gain) falls
+  with warming because the experts' discharge rises with warming, and fewer draws keep it below today's rate.
+- **Why the Antarctic tail is larger than Greenland's (P 0.12–0.35 vs 0.05–0.13).** The Antarctic net is a small
+  difference of two large gross fluxes (about 536 mm of accumulation against 570 mm of discharge by 2100 at today's
+  rates), each elicited with a spread of order 100 mm per sheet and combined with weak dependence (A–D Spearman −0.23 to
+  −0.25). East Antarctica alone is close to even odds (P(gain) 0.49 at 2 °C / 2100, median net 2 mm).
+- **Compared with Greenland.** Snowfall's share of the move into gain is 33–36 % for Antarctica at 2100 against
+  26–58 % for Greenland, and 22–36 % against 5–15 % at 2200–2300. The second process is discharge in Antarctica and
+  runoff in Greenland (after 2100).
