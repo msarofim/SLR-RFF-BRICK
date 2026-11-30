@@ -144,3 +144,14 @@ the Zenodo CSV gives the same medians.
 - **Draft's first bullet.** "20th century observational constraints" is accurate for Antarctica (L27 fits Frederikse
   2020's AIS component from 1900). "In place of paleo constraints" applies to Antarctica only; Greenland's long-term
   part (the shipped tap: onset 4.69 K, V 5.64 m, τ 800 yr) was set from ice-sheet-model targets and is likelihood-inert.
+
+## Correction (2026-11-30): when the CMIP7 scripts appeared and what they change
+Checked against the repo history (`gh api repos/bobkopp/ice-sheet-sej-2025/commits`). The CMIP7 variants
+(`01B_FaIR_to_SEJ_SCENARIO_SELECTION_CMIP7_…`, `03B_…_CMIP7.py`, `make_cmip7_si_long_tables.py`) arrived on 2026-10-26 in
+Liz Davis's "reproducible metarepo" reorganization (`0c9298f`, reverted and restored the same day through PR #2). The
+CMIP6 versions (`01_…`, `03_…`) arrived in the same commit, so the whole interpolation pipeline postdates Zenodo v1
+(10-21); the CMIP7 scripts are not a later revision. What differs: `01B` reads CMIP7 FaIR GSAT files for the seven
+pathways H, HL, L, LN, M, ML, VL instead of the CMIP6 SSPs and adds input checks (2000 / 2020 medians near the SEJ's
+0.7 / 1.2 K); the selection method is unchanged. `03B` runs the same trajectory code (`run_family("CMIP7")`) with a
+common-random-number seed keyed to FaIR sample ID. The script comments call the CMIP6 outputs canonical and send the
+CMIP7 ones to SI tables. Neither touches the Zenodo Monte Carlo draws, which are what tests 1–2b and G1 use.
