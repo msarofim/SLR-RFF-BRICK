@@ -1,3 +1,15 @@
+## 2026-11-30f — Liz Davis's reply; the FACTS2 SEJ module samples a pre-coupled file that is not on Zenodo
+
+Liz Davis (email pasted by Marcus): the `bobkopp/ice-sheet-sej-2025` repo and Zenodo 23543612 v1 (2026-10-21) remain the
+versions to use; the FACTS2 module `liz-davis/SEJ2025-icesheets` is in development. Read through `gh api` and the Zenodo
+API (nothing downloaded); details in `notes/sej25_questions_for_bob_2026-11-29.md`, last section.
+- Our Monte Carlo file is that v1 record (md5 match); Bob's repo has no commit after 11-17, so the coupling script read
+  on 11-30 is current.
+- The module draws whole rows from `SEJ25_emulandice2050_recoupled_by_warming.csv` (Git LFS, 111.7 MB, 50,000 × 208, repo
+  HEAD `831b388`): within a warming scenario, one row is an E / W / G trajectory at 2050–2300. The file is not in the
+  Zenodo record. It is the object our rebuilt FACTS2 target (CHANGELOG 30e) approximates; checking against it needs
+  Marcus's OK to download.
+
 ## 2026-11-30e — DAIS's cross-horizon correlation against the FACTS2 temporal coupling (Table S12)
 
 **Marcus 11-30:** "yes, measure DAIS's temporal correlation against Table S12". `python/sej25_temporal_corr.py`; results

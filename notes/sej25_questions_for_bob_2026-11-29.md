@@ -203,3 +203,27 @@ Answered by the preprint and the Zenodo expert workbook (details in `outputs/sej
 within-cell dependence (Table S9). FACTS2's coupled trajectories (Bob's repo) add the across-year dependence of Table S12
 from DeConto et al. 2021 / fitted ISMIP6 (2100–2300 WAIS rank correlation 0.81 at 2 °C, 0.47 at 5 °C). Targeting the
 second would make that model-derived time structure part of a Ladrillo calibration. Worth asking Bob before building.
+
+## Liz Davis's reply (2026-11-30) and the FACTS2 SEJ module
+Liz (email pasted by Marcus): the `bobkopp/ice-sheet-sej-2025` repo and Zenodo 23543612 (v1, 2026-10-21) are still the
+versions to use; the FACTS2 module `github.com/liz-davis/SEJ2025-icesheets` is in development (runs on its own, passes
+outputs back to FACTS2, some manual configuration). She asked Marcus for the AGU poster and/or the manuscript preprint.
+
+Checked the same day (`gh api`, Zenodo API; nothing downloaded):
+- Our Monte Carlo file is md5-matched to that v1 record, so every SEJ test is on the version she names. Bob's repo has no
+  commit after 2026-11-17 (Liz's edit to `02_TEMPORAL_COUPLING_…_MAXDET.py`), so the copy of that script read on 11-30
+  is current.
+- **The module samples whole rows from a pre-coupled file**, `data/input/monte_carlo_sej_samples/
+  SEJ25_emulandice2050_recoupled_by_warming.csv` (Git LFS, 111,674,615 B, sha256 `abff3e44…`; repo HEAD `831b388`,
+  2026-11-24): 50,000 rows × 208 columns, the output of Bob's 02 coupling script. Within one warming scenario a row is a
+  trajectory (E / W / G at 2050, 2100, 2200, 2300, with the emulandice 2050 anchor attached); its README says rows are not
+  matched across warming scenarios. It also carries the IMBIE-fit 2023 level, rate and acceleration per scenario.
+  `sampling.py` (`sample_coupled_rows`) never samples components or years independently.
+- **That file is not in the Zenodo record** (12 files: the Monte Carlo CSV, emulandice1.zip, the two temporal-correlation
+  zips, CMIP7 FaIR trajectories, the workbook, instrument, process drivers, SA_Inf_MAPE.csv, slides, training list,
+  ssp_fair2_FACTS2.zip). FACTS2's module requirements ask for archived input data with a DOI, so a later Zenodo record is
+  likely but not stated.
+- So the "which Monte Carlo samples" question now has two concrete objects: the Zenodo file (Table S9 within a cell) and
+  the module's coupled file (S9 + S12 + emulandice 2050 + the IMBIE boundary). `sej25_temporal_corr.py` rebuilt the
+  second; the coupled file would check that rebuild (0.87 / 0.81 / 0.68 at 2 / 3.5 / 5 °C) and settle the unknown
+  emulandice 2050 E–W correlation. Download not yet approved.
