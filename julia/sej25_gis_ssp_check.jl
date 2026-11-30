@@ -12,7 +12,7 @@
 ## rel the 1995-2014 mean = AR6 and the benchmark; rel 2015 = ISMIP6 / PROTECT), plus each path's GMST, so the
 ## SEJ paths can be placed among the SSPs. Summary only (medians and 5/95); no draws file.
 ##
-## Usage: julia --project=. julia/sej25_gis_ssp_check.jl [--out=DIR]
+## Usage: julia --project=julia_v2 julia/sej25_gis_ssp_check.jl [--out=DIR]
 ## ============================================================================
 using CSV, DataFrames, Mimi, MimiBRICK, Statistics, Printf, Logging
 include(joinpath(@__DIR__, "ladrillo_projection.jl"))
