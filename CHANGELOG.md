@@ -1,3 +1,18 @@
+## 2026-11-30 — Test G1 checked against the SSP projections and the literature; the SEJ's Greenland gain draws by process
+
+**Marcus 11-30:** (a) "I am surprised by how much lower our median is than the SEJ median, given that our median was
+designed to match the literature. Can you double check that work." (b) "could increased snowfall terms help with the
+future negative rates?" Findings: `outputs/sej25/README.md` (section "Test G1 checked…").
+- `julia/sej25_gis_ssp_check.jl` (151 s, local): the G1 code path on the SEJ paths (reproduces G1 to the digit) and on the
+  FaIR mean ssp126/245/585 files, which give 6.40 / 7.49 / 10.06 cm at 2100 against the paper's joint arm 6.23 / 7.31 /
+  9.84. G1 stands. L27 is 0.79–0.97× the model-based literature median at 2100; the SEJ 2025 2 °C median is 1.6–2.4× it,
+  and about 4–6× PROTECT SSP1-2.6 at 2200–2300. Bamber et al. 2019 (through FACTS) is at the SEJ 2025's level at 2100.
+- `python/sej25_gis_gain_decomp.py` (rerun byte-identical): in the SEJ's Greenland gain draws, accumulation carries 26–58 %
+  of the move into gain at 2100 and 5–15 % at 2200–2300; runoff and discharge below today's rates carry the rest. No
+  snowfall term was built.
+- First launch of the check used `--project=.` and failed to load CSV; rerun with `--project=julia_v2` (the usage line
+  was corrected in a separate commit).
+
 ## 2026-11-29e — SEJ test G1: can Ladrillo's Greenland module reach the SEJ's Greenland distributions?
 
 **Marcus 11-29:** "run the Greenland reachability test". Findings: `outputs/sej25/README.md` (test G1).

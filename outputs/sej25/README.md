@@ -21,6 +21,8 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | exact-feasibility check (LP), tests 2a and 2b | `python/sej25_lp_feasibility.py` → `pi_resv_n125k480/sej25_lp_feasibility.csv` |
 | test G1 driver (Greenland reachability) | `julia/sej25_gis_reach.jl` → `sej25_gis_reach_draws_*.csv` (ignored; regenerable) |
 | test G1 summary | `python/sej25_gis_reach_summary.py` → `sej25_gis_reach_{summary,sep,joint,tails}.csv` |
+| G1 check against the SSP projections | `julia/sej25_gis_ssp_check.jl` → `sej25_gis_ssp_check.csv` |
+| SEJ Greenland gain draws by process | `python/sej25_gis_gain_decomp.py` → `sej25_gis_gain_decomp.csv` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
@@ -203,3 +205,53 @@ The Greenland analogue of test 1 (Marcus 11-29: "run the Greenland reachability 
     excludes 1.52. The shipped tap moves the 2300 ratio away from the SEJ's.
   - **Time profile.** At 2 °C, L27 adds 26 mm over 2200–2300 (median) and the SEJ 301 mm: on a flat path the module's
     commitment is nearly reached by 2200, while the experts' median keeps losing about 3 mm/yr.
+
+## Test G1 checked, and the SEJ's Greenland gain draws by process (2026-11-30)
+Marcus 11-30 asked (a) to double-check G1's medians, since the module was built to match the literature, and (b) whether
+a snowfall term could give the module the SEJ's future net gain.
+
+**(a) The check.** Three parts, all agree with G1.
+- **SEJ side.** Recomputed from the raw file: the Greenland net equals A + R + D to within 15 mm (3 significant figures) in
+  every cell; 2 °C medians 155 / 350 / 651 mm. The SEJ's zero is 2005, treated as the 1995–2014 mean (instrument p. 7);
+  in IMBIE 2026 the two differ by 0.08 cm, and 2005 → 2015 adds 0.78 cm.
+- **Model side** (`julia/sej25_gis_ssp_check.jl` → `sej25_gis_ssp_check.csv`; same 2,000 L27 draws and code path as G1,
+  151 s). The SEJ rows reproduce G1 to the digit. On the FaIR mean SSP files the same code gives 6.40 / 7.49 / 10.06 cm at
+  2100 (ssp126 / 245 / 585, rel 1995–2014), against the paper's joint arm 6.23 / 7.31 / 9.84
+  (`outputs/ladrillo_model_comparison_L27.csv`); at 2300 12.3 / 19.2 / 86.5 cm (shipped tap) against 11.7 / 17.9 / 79.4.
+  FaIR ssp126 holds 1.8–1.9 °C to 2300, so it is the closest standard scenario to the SEJ's 2 °C path: L27 gives 64 / 101 /
+  123 mm on it against 62 / 107 / 133 on the SEJ path. L27's 5–95 % at 2 °C / 2100 is 50–72 mm.
+- **Literature** (medians, cm, 2100 rel 1995–2014; FACTS rows on the shared FaIR 2.2.4 calib 1.6.0 driver; the
+  benchmark's `_fixed/literature_rows.csv`):
+
+  | | ssp126 | ssp245 | ssp585 |
+  |---|---|---|---|
+  | L27 (joint arm) | 6.2 | 7.3 | 9.8 |
+  | FACTS FittedISMIP | 8.3 | 9.6 | 12.2 |
+  | FACTS emuGrIS | 6.4 | 8.1 | 11.7 |
+  | MAGICC-SLR (Nauels 2025) | 6.4 | 9.3 | 13.5 |
+  | FACTS bamber19 (SEJ, Bamber et al. 2019) | 13.8 | 14.5 | 17.2 |
+
+  SEJ 2025 at 2100: 15.5 / 16.1 / 23.5 cm at 2 / 3.5 / 5 °C. PROTECT (Goelzer et al. 2025, rel 2015, add 0.78 cm for
+  rel 2005): SSP1-2.6 3.2 / 7.1 / 9.8 cm at 2100 / 2200 / 2300, SSP2-4.5 4.7 / 11.7 / 15.4 (four ice-sheet models at 2100,
+  NORCE-CISM only after). MAGICC-SLR at 2300: 15.0 (ssp126), 35.8 (ssp245).
+- **Reading.** G1's L27 numbers are right. At 2100 L27 is 0.79–0.97× the model-based median (benchmark WARN at ssp245
+  and ssp585). The SEJ 2025's 2 °C median is 1.6–2.4× the model-based medians at ssp126 / ssp245, and 4–6× PROTECT's
+  SSP1-2.6 at 2200–2300. The model-based medians (64–96 mm) sit at the 22nd–31st percentile of the SEJ's 2 °C / 2100
+  cell. The earlier expert elicitation (Bamber et al. 2019, through FACTS) sits at the same level as the 2025 one at 2100.
+  The gap in G1 is between the SEJ and the process-model literature, and L27 sits with the latter.
+
+**(b) What makes the SEJ's Greenland net-gain draws** (`python/sej25_gis_gain_decomp.py` → `sej25_gis_gain_decomp.csv`;
+rerun byte-identical). Within a cell the SEJ samples A, R and D jointly, so the gain draws (G < 0, P 0.05–0.13) can be split
+by process: shift = mean over gain draws minus mean over all draws, per process (the three sum to the net shift).
+- **Snowfall carries a minority of the move into gain**: 26 % (2 °C), 58 % (3.5 °C), 50 % (5 °C) at 2100, and 5–15 % at
+  2200–2300. Runoff carries 56–69 % at 2200–2300 and discharge 22–38 % throughout.
+- **Many draws lie below today's rates carried forward** (instrument GrIS 650 / −500 / −470 Gt/yr from 2005): cumulative
+  runoff in 21–27 % of 2 °C draws (5–13 % at 3.5–5 °C), cumulative discharge in 34–50 % of draws in every cell.
+  Cumulative discharge is negative in 1–4.5 % of all draws and 10–25 % of gain draws.
+- **The experts' median snowfall response is small**: median A at 2100 is −179 / −184 / −187 mm against −170 at today's
+  rate (+5 / +8 / +10 %).
+- **Reading.** A snowfall term would address the smaller part of the SEJ's gain tail at 2100 and little of it after.
+  Ladrillo's Greenland module has no accumulation term (it fits net change, and the 2026-08-23 ruling keeps a precipitation level out of it),
+  so a snowfall sensitivity would be identified only through the net record, where loss has grown with warming. Test 1
+  measured the Antarctic version (snowfall sensitivity up to 0.15 /K gave at most 39 mm of gain against a 5th percentile
+  of −271 mm). Not built or run for Greenland.
