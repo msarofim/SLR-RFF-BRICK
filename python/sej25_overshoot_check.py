@@ -8,7 +8,8 @@ L* < 0 are the only ones that can hold negative gross fluxes. Also reports each 
 panel's range of answers.
 
 Inputs: data/sej2025/SEJ_2025_Monte_Carlo_Data.csv and data/sej2025/expert_panels/2025_SEJ_Icesheets_Calibration_Panels.xlsx
-(Zenodo 10.5281/zenodo.23543612). Only the expert-labelled rows are used. Their tab names are swapped against their
+(Zenodo 10.5281/zenodo.23543612). Only the expert-labelled rows are used, minus rows carrying the no-answer code
+-999.6 (exprt023 on every Greenland item; the first run read it as an answer and is quarantined). Their tab names are swapped against their
 contents (tab "GrIS" holds the WAIS / EAIS answers, tab "AIS" the Greenland ones; each tab's scoring block matches its
 name), so items are read by their names, not by tab. Writes outputs/sej25/sej25_overshoot_check.csv. Run with `python -I`.
 """
@@ -27,6 +28,7 @@ from sej25_pi_lamtc import git_commit  # noqa: E402
 XLSX = "data/sej2025/expert_panels/2025_SEJ_Icesheets_Calibration_Panels.xlsx"
 OUT = "outputs/sej25/sej25_overshoot_check.csv"
 K = 0.10
+MISSING = -999.6
 ITEM = re.compile(r"^(Gr|WA|EA)([ARD])-(2|3\.5|5)-(2100|2200|2300)_*$")
 SHEET = {"Gr": "G", "WA": "W", "EA": "E"}
 SCEN = {"2": "2", "3.5": "35", "5": "5"}
@@ -44,7 +46,17 @@ def answers():
                     s, p, sc, y = m.groups()
                     rec.append({"tab": ws.title, "expert": r[1], "col": f"{SHEET[s]}{p}{SCEN[sc]}_{YEAR[y]}",
                                 "q05": float(r[4]), "q50": float(r[5]), "q95": float(r[6])})
-    return pd.DataFrame(rec)
+    a = pd.DataFrame(rec)
+    ## MISSING is Excalibur's no-answer code (exprt023 has it on all 27 Greenland items: an AIS-only expert). The first
+    ## run read it as an answer (quarantined: outputs/quarantine/20261130_sej25_overshoot_missing_code/).
+    miss = (a[["q05", "q50", "q95"]] == MISSING).any(axis=1)
+    print(f"dropped {int(miss.sum())} rows carrying the missing code {MISSING}: "
+          f"{a[miss].groupby('expert').col.count().to_dict()}")
+    a = a[~miss]
+    bad = a[~((a.q05 <= a.q50) & (a.q50 <= a.q95))]
+    if len(bad):
+        sys.exit(f"non-monotone answers:\n{bad}")
+    return a
 
 
 def main():
