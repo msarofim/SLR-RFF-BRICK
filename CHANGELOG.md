@@ -1,3 +1,16 @@
+## 2026-11-30e — DAIS's cross-horizon correlation against the FACTS2 temporal coupling (Table S12)
+
+**Marcus 11-30:** "yes, measure DAIS's temporal correlation against Table S12". `python/sej25_temporal_corr.py`; results
+in `outputs/sej25/README.md` (last section).
+- The Antarctic-total target was rebuilt with the coupling script's method (Bob's repo, `02_TEMPORAL_COUPLING_…_MAXDET.py`,
+  read through `gh api`): 2100–2300 rank correlation 0.87 / 0.81 / 0.68 at 2 / 3.5 / 5 °C.
+- Stock DAIS fitted to the elicited 5 / 50 / 95: 0.91 / 0.97 / 0.84 (above the target at every level). Reservoir + lag
+  fitted to the same targets: 0.75 / 0.72 / 0.53 (below at every level). L27: 0.98 / 0.71 / 0.78.
+- First run stopped at its [CONV] gate, which required every IPF to converge, including the six-bin stock-arm fits that
+  the 11-29 LP had shown to be infeasible. No output was written. The gate now covers the elicited-percentile fits only;
+  the six-bin rerun is checked by reproducing test 2b's stored ESS exactly. [S12] was mutation-tested (wrong scenario
+  mappings give 0.34 and 0.054 against a 0.0015 gate).
+
 ## 2026-11-30d — The SEJ supplement: support rule, 101-point marginals, Table S9 dependence check, Table S12 coupling
 
 Marcus downloaded the supplement (`data/sej2025/preprint/2025_sej_ms_preprint_si.pdf`). Findings in `outputs/sej25/README.md`

@@ -27,6 +27,7 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | SEJ preprint, expert answers, temporal-correlation inputs | `data/sej2025/preprint/`, `data/sej2025/expert_panels/`, `data/sej2025/temporal_correlation/` (notes in `data/sej2025/README.md`) |
 | LP at the elicited 5 / 50 / 95 only | `python/sej25_lp_elicited.py` → `pi_resv_n125k480/sej25_lp_elicited.csv`, `log_sej25_lp_elicited.txt` |
 | within-cell dependence vs the preprint's Table S9 | `python/sej25_dependence_vs_s9.py` → `sej25_dependence_vs_s9.csv` |
+| DAIS cross-horizon correlation vs the FACTS2 coupling (Table S12) | `python/sej25_temporal_corr.py` → `sej25_temporal_corr.csv` |
 | Monte Carlo tails vs the classical model's intrinsic range | `python/sej25_overshoot_check.py` → `sej25_overshoot_check.csv`, `log_sej25_overshoot_check.txt` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/`, `outputs/quarantine/20261130_sej25_overshoot_missing_code/` |
 
@@ -368,3 +369,43 @@ edges with the record-allowed masses. Gates: [NEG] on each set; L1 ≥ 2 × the 
 - **"Correlation from the Monte Carlo samples" has two readings.** The Zenodo file carries Table S9 only (within a cell).
   FACTS2's coupled trajectories (Bob's repo) add Table S12 across years. Using the second as a target would make
   DeConto 2021's time structure part of the calibration.
+
+## DAIS's cross-horizon correlation against the SEJ / FACTS2 coupling (2026-11-30, Marcus: "measure DAIS's temporal correlation against Table S12")
+
+`python/sej25_temporal_corr.py`. Metric: Gaussianized-rank correlation, as in the coupling script (weighted for IPF
+ensembles). Table S12 is per sheet, so the Antarctic-total target was rebuilt the way
+`02_TEMPORAL_COUPLING_EMULANDICE2050_12VAR_MAXDET.py` builds it: the DeConto 2021 / FittedISMIP blocks from the Zenodo CSVs,
+the file's same-year E/W/G dependence, maximum-determinant completion, then a Gaussian copula mapped through the file's
+EAIS and WAIS marginals and summed. The emulandice 2050 E–W value is not available; 0, 0.5 and 0.9 move the result by
+at most 0.01. Gates: rebuilt blocks equal Table S12's targets (max 0.0005; mutation-tested: swapping the DeConto
+scenarios gives 0.34, the wrong ISMIP6 scenario 0.054); simulation reproduces its matrix (0.003); the six-bin IPF rerun
+reproduces test 2b's stored ESS exactly; the elicited-percentile fits converged. Expectations were written in chat before
+the first run.
+
+Antarctic total, rank correlation 2100–2200 / 2100–2300 / 2200–2300:
+
+| ensemble | 2 °C | 3.5 °C | 5 °C |
+|---|---|---|---|
+| FACTS2 target, rebuilt (AIS total) | 0.89–0.90 / 0.86–0.87 / 0.96 | 0.88 / 0.81–0.82 / 0.95–0.96 | 0.80 / 0.67–0.68 / 0.95 |
+| Table S12, EAIS (for reference) | 0.89 / 0.88 / 0.96 | 0.91 / 0.76 / 0.91 | 0.88 / 0.76 / 0.97 |
+| Table S12, WAIS (for reference) | 0.88 / 0.81 / 0.98 | 0.84 / 0.78 / 0.98 | 0.66 / 0.47 / 0.88 |
+| L27 on the SEJ paths, record-screened (n 1,373) | 0.99 / 0.98 / 1.00 | 0.78 / 0.71 / 0.99 | 0.84 / 0.78 / 0.99 |
+| stock DAIS, box prior (uniform) | 0.99 / 0.99 / 1.00 | 0.97 / 0.97 / 1.00 | 0.95 / 0.94 / 1.00 |
+| stock DAIS fitted to the elicited 5 / 50 / 95 (joint; ESS 3,268) | 0.93 / 0.91 / 1.00 | 0.98 / 0.97 / 1.00 | 0.87 / 0.84 / 1.00 |
+| reservoir + lag fitted to the elicited 5 / 50 / 95 (joint; ESS 3,446) | 0.82 / 0.75 / 0.96 | 0.86 / 0.72 / 0.90 | 0.67 / 0.53 / 0.92 |
+| stock DAIS fitted to the six-bin targets (test 2b, joint; not converged) | 0.92 / 0.89 / 1.00 | 0.98 / 0.97 / 1.00 | 0.43 / 0.39 / 1.00 |
+
+(Rows-fixed fits differ from the joint ones by at most 0.06; all values in the CSV.)
+- **Stock DAIS fitted to the elicited percentiles holds its draws' ranks more than the FACTS2 coupling at every warming
+  level:** 2100–2300 at 0.91 / 0.97 / 0.84 against 0.87 / 0.81 / 0.68, and 2200–2300 at 1.00 against 0.95–0.96.
+- **Reservoir + lag fitted to the same targets is below the target at every warming level:** 0.75 / 0.72 / 0.53.
+- So the two readings of Bob's suggestion give different calibrations. With the Zenodo file alone, the 2100–2300 coupling
+  at 5 °C is whatever the structure and the prior give (0.53 to 0.84 across the two structures). A target taken from
+  FACTS2's trajectories would place it near 0.68, which neither structure's minimum-information fit gives, and the
+  extra target would discriminate between them.
+- The six-bin targets (with the non-elicited 25 / 75 bins) pull stock DAIS's 5 °C 2100–2300 correlation down to 0.39;
+  that is the 5 °C / 2200 timing constraint of test 2b, from a fit that does not converge.
+- At 3.5 °C the rebuilt total (0.81) is more correlated across 2100–2300 than either sheet in Table S12 (0.76, 0.78).
+- Caveats: DAIS's single Antarctic volume against FACTS2's E + W; a Gaussian copula in place of FACTS2's rank matching of
+  intact panels; minimum-information fits stay close to the box prior (uniform in log λ and T_crit), so another prior
+  would give other values; sampling error of a weighted correlation at ESS 2,400–3,400 is about 0.005–0.01.
