@@ -1,3 +1,24 @@
+## 2026-11-30c — Bob Kopp's reply: the SEJ preprint read, the elicited-percentile LP, and the Monte Carlo tails
+
+**Bob 11-30** (Marcus pasted it): build on the new SEJ (ESSOAr preprint), fit the elicited percentiles rather than the
+Monte Carlo draws, and take the correlation structure from the samples; loop in Liz Davis and Roger Cooke. Findings in
+`outputs/sej25/README.md` (last section) and `notes/sej25_questions_for_bob_2026-11-29.md` (last section).
+- The preprint (posted 2026-11-06) is the study behind Zenodo 23543612, which every test used; Table 1 matches the file.
+  It answers A3 (nets combined with the 2018 SEJ's elicited dependence, not conditioned on IMBIE), A5 (no dependence
+  across years or scenarios was elicited; FACTS2 imposes DeConto 2021 / fitted ISMIP6) and the DM (performance-weighted,
+  SA cut-off 0.1). Downloaded through Chrome (the site blocks scripted fetches); the 24.58 MB supplement did not arrive.
+- `python/sej25_lp_elicited.py`: at the elicited 5 / 50 / 95 of the record-allowed SEJ, stock DAIS fits all nine cells
+  exactly with L27's rows at equal weight (six-bin 11-29: 0.10). With the elicited edges it misplaces 0.4 % of the mass at
+  5 °C / 2200. The bin below the elicited 5th percentile is empty in all nine cells. Gates [NEG], empty-bin bound and
+  T ≤ six-bin all pass. Expectations stated in chat before the run.
+- `python/sej25_overshoot_check.py` (expert answers from the Zenodo workbook, downloaded with Marcus's approval): every
+  Monte Carlo column runs to the classical model's intrinsic range (10 % overshoot), so the negative gross fluxes are that
+  overshoot. WAIS discharge and runoff are floored at zero; EAIS and Greenland are not. The first run read the no-answer
+  code −999.6 (exprt023, all Greenland items) as an answer; quarantined `outputs/quarantine/20261130_sej25_overshoot_missing_code/`.
+- Not attempted: rebuilding the DM's per-item quantiles from the workbook. Its tab names are swapped against its answer
+  blocks and it has 495 unlabelled rows, so a rebuild would rest on guesses about its layout. Asked of Liz Davis instead.
+- `.gitignore`: the downloaded SEJ `.xlsx` / `.zip` and all `outputs/sej25/log_sej25_*.txt`, as for the other SEJ inputs and logs.
+
 ## 2026-11-30b — The SEJ's Antarctic net-gain draws by sheet and process
 
 **Marcus 11-30:** "Can you explain what is driving the SEJ tails showing Antarctic net gain? Is that more snowfall

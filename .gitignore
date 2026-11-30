@@ -364,10 +364,14 @@ outputs/sej25/sej25_reach_draws*.csv
 outputs/sej25/sej25_lamtc_cands*.csv
 data/sej2025/**/*.csv
 data/sej2025/**/*.pdf
+data/sej2025/**/*.xlsx
+data/sej2025/**/*.zip
 outputs/sej25/**/sej25_pi_weights.csv
 # SEJ test 2b candidates and run logs (regenerable from julia/sej25_resv.jl)
 outputs/sej25/sej25_resv_cands*.csv
 outputs/sej25/log_sej25_resv_*.txt
+# all SEJ run logs (none tracked; gate results are in outputs/sej25/README.md)
+outputs/sej25/log_sej25_*.txt
 # SEJ test G1 (Greenland reachability) per-draw output and run logs (regenerable from julia/sej25_gis_reach.jl)
 outputs/sej25/sej25_gis_reach_draws*.csv
 outputs/sej25/log_sej25_gis_reach_*.txt

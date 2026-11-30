@@ -24,7 +24,10 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | G1 check against the SSP projections | `julia/sej25_gis_ssp_check.jl` → `sej25_gis_ssp_check.csv` |
 | SEJ Greenland gain draws by process | `python/sej25_gis_gain_decomp.py` → `sej25_gis_gain_decomp.csv` |
 | SEJ Antarctic gain draws by sheet and process | `python/sej25_ais_gain_decomp.py` → `sej25_ais_gain_decomp.csv` |
-| quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/` |
+| SEJ preprint, expert answers, temporal-correlation inputs | `data/sej2025/preprint/`, `data/sej2025/expert_panels/`, `data/sej2025/temporal_correlation/` (notes in `data/sej2025/README.md`) |
+| LP at the elicited 5 / 50 / 95 only | `python/sej25_lp_elicited.py` → `pi_resv_n125k480/sej25_lp_elicited.csv`, `log_sej25_lp_elicited.txt` |
+| Monte Carlo tails vs the classical model's intrinsic range | `python/sej25_overshoot_check.py` → `sej25_overshoot_check.csv`, `log_sej25_overshoot_check.txt` |
+| quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/`, `outputs/quarantine/20261130_sej25_overshoot_missing_code/` |
 
 ## Test 1 (2026-11-29): which SEJ values can DAIS produce?
 Three ensembles on the SEJ's three GSAT paths (FaIR ssp245 mean to 2020, then 2.0 / 3.5 / 5.0 °C in 2100, flat to 2300):
@@ -279,3 +282,65 @@ reaches 11,900 mm).
 - **Compared with Greenland.** Snowfall's share of the move into gain is 33–36 % for Antarctica at 2100 against
   26–58 % for Greenland, and 22–36 % against 5–15 % at 2200–2300. The second process is discharge in Antarctica and
   runoff in Greenland (after 2100).
+
+## The elicited percentiles only, and where the Monte Carlo tails come from (2026-11-30, after Bob Kopp's reply)
+
+Bob Kopp (email 11-30): fit the elicited percentiles rather than the Monte Carlo draws, and take the correlation
+structure from the Monte Carlo samples. The preprint (Kopp et al., ESSOAr 10.22541/essoar.15011810/v1, posted 2026-11-06;
+`data/sej2025/preprint/`) is the study behind the Zenodo file used in every test here. Its Table 1 matches the file
+(AIS 2 °C / 2100: 7 (−27 to 55) cm; file 74.5 (−271 to 547) mm).
+
+**What the preprint says about the file** (sections 2.2, 2.5, 3 and the data statement):
+- The file holds the performance-weighted decision maker with a statistical-accuracy cut-off of 0.1 (six weighted
+  experts in each panel; every expert helps fix the range).
+- Per-process answers were combined into sheet and total contributions with the dependence structure elicited in the
+  2018 SEJ (Bamber et al. 2019), applied with a vine copula (Text S5, Table S9). So the within-cell dependence in the file
+  (E–W Spearman 0.42–0.53, A–D −0.20 to −0.25, Greenland near zero) is the 2018 panel's elicited dependence.
+- Dependence across 2050 / 2100 / 2200 / 2300 is imposed downstream from DeConto et al. 2021 (EAIS, WAIS) and fitted
+  ISMIP6 (GrIS) (Table S12). None was elicited. Scenarios are mixed by inverse-distance weighting on cumulative warming at
+  2100 and 2200, with FaIR 2.1.4 inside FACTS.
+- IMBIE (Otosaka et al. 2026) sets the historical trajectories and the end-of-record rate of the time series. The experts
+  saw Otosaka et al. 2023 decadal-mean rates. No step conditions the marginals on the observed imbalance.
+- The paper attributes the lower 5th percentile, relative to the 2018 SEJ, mainly to the revised Antarctic accumulation.
+  That compares the two elicitations. Within the 2025 file, discharge below today's rate carries 57–73 % of the move
+  into net gain (section above). The two statements answer different questions.
+
+**Tails** (`python/sej25_overshoot_check.py`, against the expert answers in the Zenodo workbook). The classical model
+spreads each expert's outer 5 % uniformly to the intrinsic range, 10 % beyond the panel's outermost answers. Every
+column's minimum and maximum lie at that range (78 of 81 to the file's rounding; GD2_21 and GD35_23 exceed the upper
+bound by 0.2 and 0.4 % of the range, GD5_23 the lower bound by 0.002 mm). So the samples beyond the elicited 5th and 95th percentiles are that uniform overshoot, and
+the negative gross fluxes come from it: EAIS discharge at 5 °C down to −540 mm, Greenland discharge and runoff, EAIS
+runoff (negative in up to 5.1 % of draws). WAIS discharge and runoff are floored at exactly zero in all 14 columns whose
+range extends below zero; EAIS and Greenland are not floored.
+- ⚠ The first run read Excalibur's no-answer code −999.6 as an answer (exprt023 on all 27 Greenland items, exprt029 on
+  10). Quarantined: `outputs/quarantine/20261130_sej25_overshoot_missing_code/`.
+- The workbook's tab names are swapped against its answer blocks: tab "GrIS" holds the WAIS / EAIS answers, tab "AIS"
+  the Greenland ones. Each tab's scoring block matches its name. Below the expert rows, tab "AIS" has 495 unlabelled
+  rows of further answers. The decision maker's per-item quantiles are not in the record.
+
+**LP at the elicited percentiles** (`python/sej25_lp_elicited.py`; the test 2a / 2b candidates and kept-filter; AIS net
+E + W; min total L1 violation, joint / L27 rows at equal weight). Three target sets per cell, four bins each:
+T = 5 / 50 / 95 % of the record-allowed SEJ; E1 = the elicited 5 / 50 / 95 with their full masses; E2 = the elicited
+edges with the record-allowed masses. Gates: [NEG] on each set; L1 ≥ 2 × the target mass in candidate-free bins
+(every row); T ≤ the 11-29 six-bin result (60 rows, a coarsening can only relax). All pass.
+
+| candidates | T, all 9 cells | E1, all 9 cells | E2, all 9 cells | E2, 5 °C cells |
+|---|---|---|---|---|
+| 2b control (stock DAIS) | 0 / 0 | 0.9 / 0.9 | 0.008 / 0.008 | 0.008 / 0.008 |
+| 2b resv | 0 / 0 | 0.9 / 0.9 | 0 / 0 | 0 / 0 |
+| 2b lag | 0 / 0 | 0.9 / 0.9 | 0.008 / 0.008 | 0.008 / 0.008 |
+| 2b both | 0 / 0 | 0.9 / 0.9 | 0 / 0 | 0 / 0 |
+| 2a n125k160 (stock) | 0 / 0 | 0.9 / 0.9 | 0.020 / 0.020 | |
+
+- **The 11-29 conflict across warming levels sat in the 25th / 75th percentile bins, which were not elicited.** At the
+  elicited percentiles of the record-allowed part, stock DAIS fits all nine cells exactly, with L27's rows held at equal
+  weight (six-bin: 0.10 / 0.10). With the elicited bin edges (E2) it misplaces 0.4 % of the mass; every cell subset
+  without 5 °C / 2200 fits exactly, and the reservoir arm fits all nine.
+- **E1 = 2 × 9 × 0.05 exactly:** the bin below the elicited 5th percentile is empty in all nine cells and everything else
+  fits. The elicited 5th percentiles are −271 to −919 mm; the record-allowed draws start at +26 to +175 mm. 14–40 % of
+  the SEJ's AIS net lies below every record-allowed draw (0.40 at 2 °C / 2100, 0.14 at 5 °C / 2300).
+- Four bins per cell are a weak target. Many weightings satisfy them, so the inversion's prior (minimum information from
+  it) decides how a draw's 2100, 2200 and 2300 values and its 2 °C and 5 °C responses go together. The samples carry no
+  dependence across horizons or scenarios (|Spearman| ≤ 0.012) to inform that choice.
+- No Ladrillo output matches an elicited item: DAIS has one Antarctic volume, and the Greenland module is net only. Their
+  targets have percentiles only through the 2018 dependence in the samples, which is what Bob's suggestion supplies.

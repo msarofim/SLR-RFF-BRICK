@@ -45,3 +45,21 @@ repo README's cm values (e.g. `SLR2_21` 230 [−164, 755] mm ↔ 23 [−16, 76] 
 - `process_drivers/2025_SEJ_Elicitation_Responses_Process_Drivers.csv` (8,466 bytes, md5 `e5acad8a3b26533e55de0ee181cbc3bf`,
   CR line endings): categorical answers on the dominant SMB, ocean and dynamical processes per sheet, scenario and
   century. No timescale information.
+
+## Added 2026-11-30 (after Bob Kopp's reply; downloads approved by Marcus)
+- `preprint/kopp2026_sej_preprint_v1.pdf`: Kopp, Bamber, Oppenheimer, Davis, Nane, Cooke, Aspinall and 13 expert
+  co-authors, "Structured expert judgement projections of the ice-sheet contribution to future sea-level rise", ESS Open
+  Archive preprint v1, posted 2026-11-06, doi 10.22541/essoar.15011810/v1 (Earth's Future collection; not peer reviewed).
+  47 pages; md5 `c2f19ae48692c6291256bcb645a48bb1`. Downloaded through Chrome (the site blocks scripted fetches). The
+  supplement (`2025_sej_ms_preprint_si.pdf`, 24.58 MB, same page) did not download; Text S5 / Table S9 (dependence) and
+  Table S12 (temporal correlation) are in it.
+- `expert_panels/2025_SEJ_Icesheets_Calibration_Panels.xlsx` (Zenodo name with spaces; 106,498 B; md5
+  `fe7096edca7a1ad206852651d9e9efda`, matches Zenodo): per-expert 5 / 50 / 95 answers to the 13 calibration and the target
+  items, plus Excalibur scoring blocks (SA, information, unnormalised weights; DM "I0.1", item weights, α 0.1).
+  ⚠ The answer blocks are swapped against the tab names: tab `GrIS` holds the WAIS / EAIS answers (`WAA-2-2100`…), tab
+  `AIS` the Greenland ones (`GrA-2-2100`…); each tab's scoring block matches its name (checked by expert lists).
+  ⚠ −999.6 is the no-answer code (exprt023: all 27 Greenland items; exprt029: 10). ⚠ Tab `AIS` has 495 unlabelled rows of
+  further answers below the expert rows. The DM's per-item quantiles are not in the record.
+- `temporal_correlation/`: `DeConto 2021 EAIS and WAIS Temporal Correlation.zip` (3,507 B, md5 `e277e7ec…`) and
+  `FittedISMIP GrIS Temporal Correlation.zip` (3,898 B, md5 `26ba9c7e…`), both matching Zenodo; FACTS2's model-derived
+  time coupling (preprint section 2.5.1, Table S12). Not extracted.

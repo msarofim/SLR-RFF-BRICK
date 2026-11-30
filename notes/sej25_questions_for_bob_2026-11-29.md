@@ -155,3 +155,41 @@ pathways H, HL, L, LN, M, ML, VL instead of the CMIP6 SSPs and adds input checks
 0.7 / 1.2 K); the selection method is unchanged. `03B` runs the same trajectory code (`run_family("CMIP7")`) with a
 common-random-number seed keyed to FaIR sample ID. The script comments call the CMIP6 outputs canonical and send the
 CMIP7 ones to SI tables. Neither touches the Zenodo Monte Carlo draws, which are what tests 1–2b and G1 use.
+
+## Bob's reply (2026-11-30) and what the preprint answers
+Bob's email (reply to Marcus's): bring in Kelly and Emma when new FACTS modules come up; for the SEJ, loop in Liz Davis
+(Rutgers postdoc, much of the work on the new SEJ) and Roger Cooke (inversion of models onto SEJ results); build anything
+new on the new SEJ (ESSOAr 10.22541/essoar.15011810/v1); fit the elicited percentiles rather than the Monte Carlo draws,
+accounting for the correlation structure, perhaps most easily from the Monte Carlo samples.
+
+**The "new SEJ" is the one every test used.** The preprint (posted 2026-11-06; `data/sej2025/preprint/`) cites Zenodo
+23543612 as its data, and its Table 1 matches the Monte Carlo file. Q14 closed: citable as the ESSOAr preprint.
+
+Answered by the preprint and the Zenodo expert workbook (details in `outputs/sej25/README.md`, last section):
+- **A3 (net from processes):** combined with the 2018 SEJ's elicited dependence (Bamber et al. 2019; vine copula; Text S5,
+  Table S9). Not conditioned on IMBIE, which enters only the time series (historical path and end-of-record rate).
+- **A4 (tails):** beyond each item's 5th / 95th percentiles the samples spread uniformly to the classical model's
+  intrinsic range (10 % beyond the panel's outermost answers); that is where the negative gross fluxes come from. WAIS
+  discharge and runoff are floored at zero; EAIS and Greenland are not. ⇒ question for Liz Davis.
+- **A5 (dependence across years / scenarios):** none elicited. Across 2050–2300 it is imposed from DeConto et al. 2021
+  (Antarctica) and fitted ISMIP6 (Greenland), Table S12; scenarios are mixed by inverse-distance weighting.
+- **Q9b, which DM:** performance-weighted, statistical-accuracy cut-off 0.1 (six weighted experts per panel).
+- **Q9b, likelihood or inversion:** Bob: fit the elicited percentiles (inversion targets).
+- Still open: Q9 (double counting), Q11 (the record-excluded gain tail), Q12 / 12a (per-draw timing), 12b (SH
+  amplification answers), the Greenland baseline rate (0.88 vs IMBIE 0.69 mm/yr over 2005–2023), and the suspect GrIS
+  5 °C / 2200 accumulation cell.
+
+**What "elicited percentiles + Monte Carlo correlation" gives for Ladrillo** (`python/sej25_lp_elicited.py`):
+- No Ladrillo output is an elicited item (DAIS has one Antarctic volume; Greenland is net only), so the targets are the
+  5 / 50 / 95 of the AIS and GrIS nets computed from the samples. That uses the 2018 dependence, as Bob suggests.
+- At those percentiles stock DAIS fits all nine record-allowed cells exactly with L27's rows at equal weight. The 11-29
+  cross-warming conflict sat in the 25 / 75 bins, which were not elicited. The bin below the elicited 5th percentile is
+  empty in every cell (elicited 5th percentiles −271 to −919 mm; record-allowed draws start at +26 to +175 mm).
+- The samples carry no dependence across horizons or scenarios, so the timing of a calibrated draw (what a pulse needs)
+  comes from DAIS and the inversion's prior.
+
+**Questions for Liz Davis (from the Zenodo workbook), when Marcus writes:**
+1. Are the DM's per-item 5 / 50 / 95 (the Excalibur output) available? The record has the expert answers only.
+2. The workbook's tab names are swapped against the answer blocks (tab "GrIS" holds WAIS / EAIS answers). What are the
+   495 unlabelled rows below the expert rows in tab "AIS"?
+3. Why are WAIS discharge and runoff floored at zero while EAIS and Greenland keep negative gross fluxes?
