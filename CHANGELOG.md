@@ -1,3 +1,15 @@
+## 2026-11-29d — SEJ 2025: barriers to a joint observation + SEJ calibration; second review of the Bob email
+
+**Marcus 11-29:** read handoff 2026-11-29c; what are the key barriers to combining observations with the SEJ to
+calibrate new DAIS and Greenland modules; review the draft email again. Answer given in chat; no runs.
+- New from the committed marginals: P(Greenland net gain) is 0.05–0.13 in every SEJ cell, and Greenland gross
+  accumulation at 5 °C barely grows over 2100–2200 (median 187 → 193 mm cumulative, then 571 at 2300) while 2 and
+  3.5 °C grow about 190 mm per century. Recorded in `notes/sej25_questions_for_bob_2026-11-29.md` as a question for Bob
+  before any 2200 Greenland cell is used as a target.
+- Proposed (not run): a Greenland reachability test on the SEJ paths (the analogue of test 1), an LP on the elicited
+  5 / 50 / 95 percentiles only, and a per-horizon measure of how far the observations move L27's projections (to size
+  the double-counting overlap).
+
 ## 2026-11-29c — SEJ 2025 test 2b: finite reservoir and lagged onset for DAIS; the 5 °C timing reading revised
 
 **Marcus 11-29:** continue from handoff 2026-11-29b (its proposed next step: scope a finite-reservoir fast-dynamics

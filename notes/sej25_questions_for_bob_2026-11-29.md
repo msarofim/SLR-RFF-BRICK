@@ -126,3 +126,21 @@ nothing about per-draw timing, which is what a pulse needs. Suggested wording fo
 quantiles rise less over 2100–2200 than over 2200–2300 and its upper quantiles more. If each draw kept its rank across
 horizons, that would mean late onset for some draws and slowing for others. Is that intended, or a by-product of
 eliciting each horizon separately? Is there any per-draw (or per-expert) timing information?"
+
+## Second review of Marcus's draft (2026-11-29, session after test 2b): new facts from the marginals
+Read from the committed `outputs/sej25/sej25_marginals.csv` (`python/sej25_marginals.py` @ 274223d); a direct scan of
+the Zenodo CSV gives the same medians.
+- **Greenland can gain mass too.** P(GrIS net < 0) is 0.05–0.13 in every cell (2 °C: 0.09 / 0.12 / 0.13 at
+  2100 / 2200 / 2300; 3.5 °C: 0.07 / 0.06 / 0.08; 5 °C: 0.09 / 0.05 / 0.06). Under 2 °C it rises with time. Same
+  question as A3 for Antarctica: is the net A + D + R per sample, with the gross fluxes nearly independent?
+- **Greenland accumulation at 5 °C / 2200 looks wrong.** Median cumulative gross accumulation is 187 / 193 / 571 mm at
+  2100 / 2200 / 2300 under 5 °C (25th percentile 239 / 397 / 741 is fine; 75th 137 / 148 / 397), so about 6 mm
+  accumulates over 2100–2200 and 378 mm over 2200–2300. At 2 and 3.5 °C the median grows about 190 mm per century
+  throughout (179 / 368 / 560; 184 / 374 / 564). A smaller oddity: median Greenland runoff at 2200 is higher at
+  3.5 °C (647 mm) than at 5 °C (627). Ask before using the 2200 Greenland cells as targets.
+- **Draft's snowfall bullet.** Its causal link runs the wrong way: the accumulation tail grows with warming (5th
+  percentile +73 % from 2 to 5 °C at 2100) while P(net AIS gain) falls (0.355 / 0.312 / 0.299), so the gain
+  probability is not produced by the snowfall tail.
+- **Draft's first bullet.** "20th century observational constraints" is accurate for Antarctica (L27 fits Frederikse
+  2020's AIS component from 1900). "In place of paleo constraints" applies to Antarctica only; Greenland's long-term
+  part (the shipped tap: onset 4.69 K, V 5.64 m, τ 800 yr) was set from ice-sheet-model targets and is likelihood-inert.
