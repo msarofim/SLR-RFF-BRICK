@@ -1,3 +1,20 @@
+## 2026-12-09 — Literature: papers linking SLCF mitigation to sea-level rise
+
+Marcus (12-09), starting from Hu et al. 2013 (nclimate1869): collect papers that link SLCF reduction to
+sea-level rise. New `notes/lit_slcf_slr_2026-12-09.md` extends §2 of the July research plan.
+
+- Searched: Semantic Scholar forward citations of Hu 2013, Sterner 2014 and Zickfeld 2017; web searches; AR6
+  WGI Ch7 §7.6. This was not a systematic database search.
+- Sterner, Johansson & Azar 2014 (GSP) is the one peer-reviewed per-gas pulse→SLR study found.
+- Zickfeld et al. 2017 is an emissions-cessation experiment (UVic, RCP8.5 to 2050/2100/2150 then zero), read
+  from the PDF. The July plan's §1 lists it as pulse prior art, which is wrong. The plan is unedited.
+- SC-CH4 models (EPA 2023 DSCIM and GIVE; Errickson 2021) run CH4 pulses through sea-level models but report
+  dollars.
+- PDFs added to `ClaudeDocs/Papers/`: `Hu.2013.nclimate1869.pdf` (moved from Downloads) and
+  `Zickfeld.2017.pnas.1612066114.pdf` (open copy, VLIZ). Not added: Sterner 2014 (paywalled), Sadai 2025,
+  Nauels 2019 and Nauels 2025 (open access; download not yet asked).
+- Open items are in the note's §E.
+
 ## 2026-11-30f — Liz Davis's reply; the FACTS2 SEJ module samples a pre-coupled file that is not on Zenodo
 
 Liz Davis (email pasted by Marcus): the `bobkopp/ice-sheet-sej-2025` repo and Zenodo 23543612 v1 (2026-10-21) remain the
