@@ -34,6 +34,26 @@ Four contributions, in decreasing order of novelty:
    primary novelty claim** — the physical, per-actual-tonne, component-resolved framing, not
    "first CH₄ pulse through an SLR model" (SC-CH₄ IAMs already do the latter monetized).
 
+   > **CLAUDE NOTE 2026-12-09: two descriptions in this item are out of date.** Both papers were read
+   > in full on 12-09; sources and numbers are in `notes/lit_slcf_slr_2026-12-09.md`. Your text above
+   > is unedited.
+   >
+   > - **Sterner, Johansson & Azar 2014 is not thermosteric-only.** Its main case and every table use
+   >   thermal expansion from an upwelling-diffusion EBM, which recedes (the CH₄ response is 32 % of its
+   >   peak at 200 yr). Its §4.4 also runs the Vermeer & Rahmstorf (2009) semi-empirical total, which
+   >   cannot fall, so the CH₄ step there is constant by construction (Fig. 4 only, no table). It has no
+   >   separate ice-sheet or glacier components. "Deterministic-background" (constant 389 ppm) and
+   >   "pre-modern-calibration" still hold. §2's description of Sterner is correct.
+   > - **Zickfeld, Solomon & Gilford 2017 is not a pulse study.** It is an emissions-cessation
+   >   experiment: UVic, RCP8.5 to 2050, 2100 or 2150 and then zero, with the CH₄ response taken as the
+   >   CO₂+CH₄ run minus the CO₂-only run; thermal expansion only. Cite it for thermosteric persistence.
+   >   Sterner 2014 is the only per-gas pulse-SLR study found.
+   > - **R7 status (§2, §11).** Nauels 2025, Darnell 2025, Nauels 2019 and Sadai 2025 do not separate
+   >   CH₄ from CO₂ in sea level. The AGU25/26 and EGU25/26 sweep found no per-gas pulse result; the
+   >   nearest is Laridon et al. EGU26-539 (project-level CO₂ and CH₄ to multi-century SLR, gas split
+   >   not stated). The SURFER group has run only CO₂ pulses. These were searches, not a systematic
+   >   database review.
+
 2. **Level and marginal SLR signals are governed by different parts of the same response — and
    disagree across emulators.** BRICK-FM's Antarctic contribution runs ~3.8× **higher** than MAGICC
    at scenario *level* (43.1 vs 11.2 cm AIS @2100, SSP2-4.5) yet MAGICC's AIS pulse *marginal*

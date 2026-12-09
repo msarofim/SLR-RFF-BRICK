@@ -17,6 +17,9 @@ Continues the earlier 2026-12-09 entry, from `notes/handoff_2026-12-09_slcf_slr_
   (thermal expansion only, no per-tonne metric). Moved to §B. Added Stoerk et al. 2025 (SC-CH4 via META).
 - PDFs added to `ClaudeDocs/Papers/` with Marcus's OK (12-09), from IIASA PURE:
   `Sadai.2025.1748-9326-adb59f.pdf` and `Nauels.2025.s41558-025-02452-5.pdf`.
+- Research plan (`notes/research_plan_2026-07-09_ch4co2_slr_paper.md`): a dated CLAUDE NOTE under §1 item 1
+  corrects its Sterner ("thermosteric-only") and Zickfeld (pulse prior art) descriptions and records the R7
+  status (Marcus 12-09: "yes, add a dated note to the plan"). His text is unedited.
 
 ## 2026-12-09 — Literature: papers linking SLCF mitigation to sea-level rise
 
