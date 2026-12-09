@@ -4,9 +4,12 @@ Collected 2026-12-09 for the CH4-vs-CO2 sea-level work (GC092 poster; the paper 
 `research_plan_2026-07-09_ch4co2_slr_paper.md`, whose §2 this extends). Started from Hu et al. 2013.
 
 **How it was searched:** Semantic Scholar forward citations of Hu 2013 (84 citing papers), Sterner 2014
-(25) and Zickfeld 2017 (104), filtered by title; web searches; and AR6 WGI Chapter 7 §7.6 (local PDF). This
-was not a systematic Scopus or Web of Science search, and Google Scholar's citation lists (usually longer)
-were not read.
+(25) and Zickfeld 2017 (104), filtered by title; web searches; and AR6 WGI Chapter 7 §7.6 (local PDF). A
+second pass (12-09, subagents) added OpenAlex forward citations with an abstract scan (Sterner 2014: 24;
+Zickfeld 2017: 136; Hu 2013: 84), OpenCitations (Sterner 2014: 25), searches for other metric names, the
+AGU25 and AGU26 program search (abstract text), EGU25 and EGU26 through NASA ADS, and the SURFER group's
+2025–26 output. Google Scholar showed a bot check and was not read. This is still not a systematic Scopus
+or Web of Science search.
 
 "Verified" below means the design or number was read in the paper itself. "Abstract" means it was read only
 in an abstract or bibliographic record.
@@ -30,17 +33,31 @@ in an abstract or bibliographic record.
      With b = 0 the metric equals IGTP. The CH4 step is constant here by the model's construction. Results
      are shown only in a figure (Fig. 4); there is no table.
    - Both the July research plan ("thermosteric-only") and Marcus's 12-09 reading describe only the main case.
+   - Online resources (ESM, `10584_2014_1258_MOESM1_ESM.docx` on the Springer page; read 12-09, not saved).
+     Everything in it is thermal expansion only; the semi-empirical model appears only as a parameter note.
+     - Fig. OR11 extends Fig. 1 to 1000 yr (AGTP and AGSPth, split into top and below 260 m). No values are
+       printed. A subagent digitised the curves: CH4 AGSPth is about 0.12e-6 m per Mt at 1000 yr, about 6 %
+       of its 20-yr value (2.1e-6 m), and the CH4/CO2 ratio (GSPth) is about 1.5 at 1000 yr. The same
+       digitisation gives 75, 18 and 4.0 at 20, 100 and 500 yr against Table 1's 78, 18 and 3.9, so treat
+       the 1000-yr ratio as approximate (±10 %). At 500 yr about 90 % of the CH4 signal is below 260 m.
+     - Tables OR1a/b: lifetimes and specific forcings (CH4 12.4 yr), and the Joos et al. 2013 CO2 impulse
+       response. OR2: standard UD-EBM parameters (λ = 0.8, diffusivity 2 cm² s⁻¹, upwelling 4 m yr⁻¹). OR3:
+       Monte Carlo parameter intervals. OR4: 5–95 % ranges from 10,000 members. For CH4 at 20/100/500 yr,
+       GSPth is 72–79, 14–22 and 3.1–4.5, and IGSPth is 95–97, 37–41 and 10–12.
 2. **AGU Fall Meeting 2013, abstract A53D-0207.** "Short Lived Climate Pollutants cause a Long Lived Effect
    on Sea-level Rise: Analyzing climate metrics for sea-level rise." ADS bibcode 2013AGUFM.A53D0207S.
-   Proposes a sea-level-rise potential in response to Hu et al. 2013. Author list not retrieved.
+   Proposes a sea-level-rise potential in response to Hu et al. 2013. Authors are Sterner and Johansson,
+   according to OpenAlex and Semantic Scholar; ADS and the AGU abstract browser did not load, so the abstract
+   itself was not read. It is the conference version of item 1.
 3. **IPCC AR6 WGI Chapter 7, §7.6.1** (Forster et al. 2021). Local PDF `IPCC_AR6_WGI_Chapter07.pdf`.
    (Verified.) Lists global mean sea level among the physical metric endpoints, citing Sterner 2014. Citing
    Zickfeld 2017, it says short-lived GHGs matter more, relative to CO2, for sea-level rise than for
    temperature.
 4. **Balcombe et al. (2018).** Methane emissions: choosing the right climate metric and time horizon.
-   *Environ. Sci.: Processes Impacts*. doi:10.1039/c8em00414e. A review that quotes GSP values for CH4. A
-   search summary gave 78, 18 and 3.8 at 20, 100 and 500 yr. Sterner's Table 1 gives 78, 18 and 3.9 (GSPth).
-   Balcombe itself was not read.
+   *Environ. Sci.: Processes Impacts* 20, 1323. doi:10.1039/c8em00414e. (Verified, open copy on Strathprints.)
+   A review. Its Table 3 prints GSP 78, 18 and 3.8 and IGSP 95, 39 and 11 for CH4 at 20, 100 and 500 yr,
+   citing Sterner 2014. Sterner's Table 1 gives GSPth 78, 18 and 3.9 and IGSPth 95, 39 and 11, so the 3.8 is
+   a transcription difference. Cite Sterner's value.
 5. **Social-cost-of-methane models run a CH4 pulse through a sea-level model, but report dollars.**
    - EPA (2023) SC-GHG report. Local PDF `epa_scghg_2023_report_final.pdf`. (Verified for DSCIM.) DSCIM takes
      the SLR from a pulse from the Kopp et al. 2016 semi-empirical model driven by FaIR, quantile-mapped to
@@ -49,6 +66,9 @@ in an abstract or bibliographic record.
    - Errickson et al. (2021). *Nature* 592, 564–570. doi:10.1038/s41586-021-03386-6. SNEASY-based CH4
      cycle coupled to FUND and DICE damages. Not checked: whether its SLR comes from BRICK or from FUND's own
      sea-level equation.
+   - Stoerk, Rising, Shindell & Dietz (2025). *Science*. doi:10.1126/science.adu7392. (A subagent searched the
+     accepted version.) SC-CH4 from a 2020 CH4 pulse through the META model, which has sea-level damages and
+     Greenland and Antarctic tipping modules. Reports dollars; no physical SLR per pulse was found.
 6. **Own work:** the GC092 poster (FaIR into BRICK 2.0, Ladrillo, MAGICC-SLR and FACTS), and the Substack
    post "Rising Seas".
 
@@ -72,14 +92,46 @@ in an abstract or bibliographic record.
   climate pollutants in mitigation policy? *Science* 342, 1323–1324. doi:10.1126/science.1240162. Policy
   forum; cites Hu 2013 for about 25 % less SLR this century. (Abstract.)
 - **Sadai, S., et al. (2025).** Estimating the sea level rise responsibility of industrial carbon producers.
-  *Environ. Res. Lett.* 20, 044012. doi:10.1088/1748-9326/adb59f. Open access. MAGICC7 attribution to 122
-  producers: 0.26–0.55 m by 2300 from their emissions through 2020. Cites Zickfeld 2017 for SLCF persistence.
-  Not checked: whether methane is attributed separately. (Abstract.)
+  *Environ. Res. Lett.* 20, 044012. doi:10.1088/1748-9326/adb59f. Papers:
+  `Sadai.2025.1748-9326-adb59f.pdf` (open access, IIASA PURE). (Verified.) MAGICC7 with the MAGICC
+  sea-level model v2 (thermal expansion, glaciers, Greenland, Antarctica, land water). Counterfactuals
+  remove the 122 Carbon Majors' fossil and cement CO2 and CH4 together from 1854, 1950 or 1990 to 2020; all
+  other species, aerosols included, are the same in every run. Result: 0.26–0.55 m by 2300 from their
+  emissions through 2020. **No per-gas sea level:** the Table 1 caption says CO2 and CH4 are the two gases
+  altered, and every SLR number covers both. No pulse. Cites Zickfeld 2017 for SLCF persistence.
 - **Nauels, A., et al. (2019).** Attributing long-term sea-level rise to Paris Agreement emission pledges.
-  *PNAS*. doi:10.1073/pnas.1907461116. **Nauels, A., et al. (2025).** Multi-century global and regional
-  sea-level rise commitments from cumulative greenhouse gas emissions in the coming decades. *Nature Climate
-  Change* 15, 1198–1204. doi:10.1038/s41558-025-02452-5. Both are MAGICC-based commitments from near-term
-  emissions. Not checked: whether either separates CH4 from CO2 (the July plan's open item R7).
+  *PNAS*. doi:10.1073/pnas.1907461116. (Verified by a subagent from the Europe PMC full text, PMC6876237;
+  the PNAS SI did not load.) MAGICC6 with the MAGICC sea-level model v2.0. After 2030 all Kyoto GHGs go to
+  zero together; country attribution removes each country's Kyoto-GHG total. No result by gas and no pulse.
+  Not in Papers (PNAS refuses automated download).
+- **Nauels, A., et al. (2025).** Multi-century global and regional sea-level rise commitments from
+  cumulative greenhouse gas emissions in the coming decades. *Nature Climate Change* 15, 1198–1204.
+  doi:10.1038/s41558-025-02452-5. Papers: `Nauels.2025.s41558-025-02452-5.pdf` (open access, IIASA PURE).
+  (Verified, with the SI.) MAGICC v7.5.3 with the MAGICC sea-level model recalibrated to AR6. In each
+  decade from 2020 to 2100, all Kyoto GHGs (CO2, CH4, N2O and F-gases) are set to zero at once, and other
+  species are phased out; 2300 commitments are then plotted against cumulative net-positive CO2. **No
+  per-gas sea level** and no pulse; a search of the SI for CH4 and non-CO2 found nothing.
+- **Darnell, et al. (2025).** The interplay of future emissions and geophysical uncertainties for
+  projections of sea-level rise. *Nature Climate Change* 15, 1205–1211. doi:10.1038/s41558-025-02457-0.
+  (Verified by a subagent from the accepted manuscript on NSF PAR, which may differ from the version of
+  record, and the publisher SI.) SNEASY-DOECLIM with MimiBRICK to 2200. The emissions model is CO2 only;
+  non-CO2 forcing is taken from the SSP closest to each sampled CO2 path, so it is never varied on its
+  own. No per-gas sea level and no pulse.
+- **Larson, E. J. L., Portmann, R. W., Solomon, S., & Murphy, D. M. (2020).** Decadal attribution of
+  historic temperature and ocean heat content change to anthropogenic emissions. *GRL* 47.
+  doi:10.1029/2019GL085905. (Verified, arXiv preprint 1910.13651v1.) A temporal kernel from the CMIP5
+  abrupt-4xCO2 runs, which the authors say is equivalent to a step-response model, convolved with the
+  forcing of each past decade's emissions. Fig. 3 splits the 2017 GMST and OHC anomalies by decade and by
+  agent (CO2, aerosols, CH4, CFCs, N2O). Thermosteric SLR is computed but shown only as a total (Fig. 4B);
+  the text says its decadal split "look[s] very similar" to OHC's. Historical attribution, thermal
+  expansion only, no ice and no per-tonne metric. Earlier in this note it was set aside on the abstract;
+  the full text shows a per-gas split of OHC.
+- **Laridon, Thiery, Smith, Rogelj, Nauels, Palmer et al. (2026).** EGU26-539,
+  doi:10.5194/egusphere-egu26-539. (Abstract, read by a subagent.) Converts the CO2 and CH4 emissions of
+  individual fossil-fuel projects into multi-century sea-level exposure. Project-level, not a per-gas pulse
+  metric; the abstract does not say whether the two gases are separated or which sea-level model is used.
+  No paper found yet. The closest in-progress work found; worth watching. Companion abstract EGU26-537 seen
+  only as a search snippet.
 - **Previdi, M., & Polvani, L. M. (2017).** Impact of the Montreal Protocol on Antarctic surface mass balance
   and implications for global sea level rise. *J. Climate*. doi:10.1175/JCLI-D-17-0027.1. Ozone-depleting
   substances and Antarctic SMB. Adjacent topic. (Title only.)
@@ -92,8 +144,25 @@ in an abstract or bibliographic record.
 
 ## C. Checked and set aside
 
-- Larson, Portmann, Solomon & Murphy (2020). *GRL* 47. doi:10.1029/2019GL085905. Attributes temperature and
-  ocean heat content to decades of emissions; the abstract does not separate gases.
+- Sterner, E., & Johansson, D. J. A. (2017). *Environ. Res. Lett.* 12, 034019. doi:10.1088/1748-9326/aa61dc.
+  (Verified, full text and supplement.) GWP and GTP for CH4, N2O, SF6 and BC with an explicit climate–carbon
+  feedback model, using the 2014 UD-EBM. No sea-level metric; it does not revise GSP.
+- **SURFER group** (Couplet, Martínez Montero, Crucifix). SURFER v3.0 (*GMD* 18, 3081, 2025; full text
+  read by a subagent) takes CO2 and CH4 emissions, but its only pulse runs are CO2 pulses (LTMIP and cGENIE
+  comparisons). Their 2025–26 output, read as abstracts (egusphere-2025-4959; arXiv 2611.29086; Laridon et
+  al. EGU25-821; Martínez Montero et al. 2024), has no CH4 pulse. Couplet's 2025 PhD thesis was seen by title
+  only. The model can run the experiment; no result is posted.
+- **Conference abstracts, nothing per-gas.** AGU25: every methane hit was wetland, hydrate or paleo work.
+  AGU26: the only hit was GC33I-0525, which is our GC092 poster (Errickson, Rennels, Sarofim, Srikrishnan,
+  Wong). EGU25 and EGU26 through NASA ADS: nothing per-gas apart from Laridon EGU26-539 (§B); ADS missed
+  that abstract in its index, so this null is weaker than the AGU one. Abstracts read: EGU26-22711 (Sadai,
+  gases not separated), EGU26-6946 (SLEIP), EGU26-19036 (OSCAR permafrost), EGU26-14288 (Greenland).
+- **Other metric names** ("sea level rise potential", "global sea level potential", "GSLP", "sea level
+  emission metric", "methane pulse sea level"): GSP is the only named per-gas sea-level metric found. The
+  only per-tonne CH4-vs-CO2 SLR figure the search engines returned is our Substack post "Rising Seas".
+- Other citers of Sterner 2014 (abstracts): Collins 2020, Ou 2021, Edwards & Trancik 2022, Sun 2022 (sea
+  ice), Shine 2015 (precipitation), and a 2025 aviation social-cost paper. None reports sea level.
+- Predybaylo 2025 (*Climatic Change*, Global Methane Pledge): temperature and ozone only.
 - Temperature-focused SLCF papers whose sea-level content was not checked: Bowerman et al. 2013 (*NCC*),
   Smith & Mizrahi 2013 (*PNAS*, doi:10.1073/pnas.1308470110), Rogelj et al. 2014 (*PNAS*,
   doi:10.1073/pnas.1415631111).
@@ -103,9 +172,9 @@ in an abstract or bibliographic record.
 One peer-reviewed study has: Sterner et al. 2014. It used pulses, a constant present-day background and a
 pre-AR6 calibration. It had no separate ice-sheet or glacier components. Its two sea-level models bracket
 the question of persistence:
-- Thermal expansion alone recedes: 32 % of the CH4 peak remains at 200 yr. The GC092 poster's T10 finds
-  CH4-pulse thermal expansion keeps 39–47 % of its peak in 2300, 270 yr after a 2030 pulse. The backgrounds
-  and horizons differ.
+- Thermal expansion alone recedes: 32 % of the CH4 peak remains at 200 yr, and about 6 % of the 20-yr
+  value at 1000 yr (digitised from Fig. OR11). The GC092 poster's T10 finds CH4-pulse thermal expansion
+  keeps 39–47 % of its peak in 2300, 270 yr after a 2030 pulse. The backgrounds and horizons differ.
 - The semi-empirical total cannot fall, so a constant CH4 step is built into the model form.
 
 In our emulators the CH4 step is an outcome of the components and depends on the estimator (memory
@@ -116,12 +185,21 @@ and 0.40), because thermal expansion and glaciers give back.
 SC-CH4 models also run CH4 pulses through sea-level models but report damages. Zickfeld 2017 is a cessation
 experiment.
 
+**Research plan R7, checked 12-09.** (a) Nauels 2025 and Darnell 2025 do not separate CH4 from CO2 in sea
+level, and neither do Nauels 2019 or Sadai 2025. (b) The AGU25/AGU26 and EGU25/EGU26 sweep found no
+per-gas pulse result; the nearest is Laridon et al. EGU26-539 (project-level CO2 and CH4 to multi-century
+SLR, gases not stated as separated). (c) The SURFER group has not posted a CH4-pulse result, although
+SURFER v3.0 takes CH4 emissions. Larson et al. 2020 splits historical OHC by gas with a step-response kernel
+(thermal expansion only, no per-tonne metric). The claim "we found no published instance" still holds; it
+rests on searches, not a systematic database review.
+
 ## E. Still open
 
-- Sterner & Johansson (2017), *ERL* doi:10.1088/1748-9326/aa61dc (climate–carbon feedbacks in emission
-  metrics): does it update GSP?
-- Google Scholar forward citations of Sterner 2014 (Semantic Scholar lists 25).
-- AGU/EGU 2025–26 abstracts, and whether the SURFER v3.0 group (Couplet et al. 2025, *GMD*) has posted a
-  pulse result. These are items from the July plan.
-- PDFs not yet in Papers: Sadai 2025, Nauels 2019 and Nauels 2025 (open access).
-- Sterner's online resources (Fig. OR11, to 1000 yr; Tables OR1–OR4) were not read.
+- Google Scholar forward citations of Sterner 2014 (blocked by a bot check; OpenAlex 24, OpenCitations 25,
+  Semantic Scholar 25).
+- Laridon et al. EGU26-539 and EGU26-537: watch for a paper, and check whether it separates CH4 from CO2.
+- Not in Papers: Nauels 2019 (PNAS refuses automated download; Marcus would save it), Darnell 2025
+  (paywalled; accepted manuscript on NSF PAR), Larson 2020 (arXiv 1910.13651, open).
+- Errickson 2021: whether its SLR comes from BRICK or from FUND's sea-level equation.
+- The July research plan's §1/§2 descriptions of Sterner ("thermosteric-only") and Zickfeld (pulse prior
+  art) are out of date; the plan carries Marcus's notes and is unedited.

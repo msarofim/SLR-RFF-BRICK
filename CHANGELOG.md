@@ -1,3 +1,23 @@
+## 2026-12-09b — Literature: research-plan R7 novelty checks; Sadai and Nauels 2025 PDFs
+
+Continues the earlier 2026-12-09 entry, from `notes/handoff_2026-12-09_slcf_slr_literature.md`. Results are in
+`notes/lit_slcf_slr_2026-12-09.md` (§A–E); the checks were run by subagents and spot-checked against the PDFs.
+
+- R7(a): Sadai 2025, Nauels 2019, Nauels 2025 and Darnell 2025 do not report sea level from CH4 separately
+  from CO2, and none runs a pulse. Sadai removes Carbon Majors CO2 and CH4 together; Nauels zeroes all Kyoto
+  gases at once; Darnell's emissions model is CO2 only.
+- R7(b, c): OpenAlex/OpenCitations forward citations of Sterner 2014 (24/25), Zickfeld 2017 and Hu 2013, an
+  AGU25/AGU26 and EGU25/EGU26 sweep, and the SURFER group's 2025–26 output found no per-gas pulse result.
+  Nearest in-progress work: Laridon et al. EGU26-539 (project-level CO2 and CH4 to multi-century SLR).
+  AGU26 GC33I-0525 is our own GC092 poster. Google Scholar showed a bot check and was not read.
+- Sterner & Johansson 2017 (ERL) has no sea-level metric. Sterner 2014's online resources are thermal
+  expansion only; Fig. OR11 (1000 yr, digitised) puts CH4 GSPth near 1.5. Balcombe 2018 prints 3.8 for the
+  500-yr GSP where Sterner's Table 1 has 3.9.
+- Correction: Larson et al. 2020 was set aside on its abstract; its full text splits historical OHC by gas
+  (thermal expansion only, no per-tonne metric). Moved to §B. Added Stoerk et al. 2025 (SC-CH4 via META).
+- PDFs added to `ClaudeDocs/Papers/` with Marcus's OK (12-09), from IIASA PURE:
+  `Sadai.2025.1748-9326-adb59f.pdf` and `Nauels.2025.s41558-025-02452-5.pdf`.
+
 ## 2026-12-09 — Literature: papers linking SLCF mitigation to sea-level rise
 
 Marcus (12-09), starting from Hu et al. 2013 (nclimate1869): collect papers that link SLCF reduction to
