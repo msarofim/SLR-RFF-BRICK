@@ -10,9 +10,12 @@ sea-level rise. New `notes/lit_slcf_slr_2026-12-09.md` extends §2 of the July r
   from the PDF. The July plan's §1 lists it as pulse prior art, which is wrong. The plan is unedited.
 - SC-CH4 models (EPA 2023 DSCIM and GIVE; Errickson 2021) run CH4 pulses through sea-level models but report
   dollars.
-- PDFs added to `ClaudeDocs/Papers/`: `Hu.2013.nclimate1869.pdf` (moved from Downloads) and
-  `Zickfeld.2017.pnas.1612066114.pdf` (open copy, VLIZ). Not added: Sterner 2014 (paywalled), Sadai 2025,
-  Nauels 2019 and Nauels 2025 (open access; download not yet asked).
+- PDFs added to `ClaudeDocs/Papers/`: `Hu.2013.nclimate1869.pdf` and `Sterner.2014.s10584-014-1258-1.pdf`
+  (both from Marcus's Downloads), and `Zickfeld.2017.pnas.1612066114.pdf` (open copy, VLIZ). Not added: Sadai
+  2025, Nauels 2019 and Nauels 2025 (open access; download not yet asked).
+- Sterner 2014, read in full: its main case and tables are thermosteric only, and the CH4 response recedes
+  (32 % of the peak at 200 yr). Its section 4.4 semi-empirical model (Vermeer & Rahmstorf) cannot fall, so its
+  CH4 step is constant by construction. The note now sets both against our estimator-dependent step.
 - Open items are in the note's §E.
 
 ## 2026-11-30f — Liz Davis's reply; the FACTS2 SEJ module samples a pre-coupled file that is not on Zenodo

@@ -14,12 +14,22 @@ in an abstract or bibliographic record.
 ## A. Emission-pulse experiments that report sea level per gas
 
 1. **Sterner, E., Johansson, D. J. A., & Azar, C. (2014).** Emission metrics and sea level rise. *Climatic
-   Change* 127(2), 335–351. doi:10.1007/s10584-014-1258-1. Paywalled; not in Papers. (Abstract.)
-   Defines the Global Sea level rise Potential (GSP): the SLR at a time horizon from an emission pulse of a
-   forcer, relative to the SLR from a CO2 pulse. The integrated form (IGSP) is the time-integrated SLR.
-   Upwelling-diffusion energy balance model for the thermosteric part, plus a semi-empirical model for total
-   SLR. Forcers include CH4, black carbon and SF6. For SLCFs, the semi-empirical GSP exceeds the
-   thermosteric GSP at every horizon considered. The thermosteric GSP falls between GWP and GTP.
+   Change* 127(2), 335–351. doi:10.1007/s10584-014-1258-1. Papers: `Sterner.2014.s10584-014-1258-1.pdf`.
+   (Verified.) Defines the Global Sea level rise Potential (GSP): the SLR at a time horizon from an emission
+   pulse of a forcer, relative to the SLR from a CO2 pulse. The integrated form (IGSP) is the time-integrated
+   SLR. Pulses of 1 Mt of BC, CH4, CO2, N2O and SF6, against a constant 389 ppm CO2 background (Bern3D-LPJ
+   impulse response).
+   - Main case, and every value in its tables: thermal expansion only, from an upwelling-diffusion energy
+     balance model. It recedes as the ocean loses heat. For CH4 it peaks 18 yr after the pulse, falls to
+     half of the peak by year 83, and is 32 % of the peak at 200 yr. GSPth for CH4 is 78, 18 and 3.9 at 20,
+     100 and 500 yr (GWP 85, 28, 8.1). A Monte Carlo over climate sensitivity and ocean heat uptake covers
+     this case only.
+   - Section 4.4: total SLR from the Vermeer & Rahmstorf (2009) semi-empirical model, dSLR/dt = a(T − T0) +
+     b dT/dt, with the Rahmstorf et al. (2012) best-estimate parameters. A pulse adds a·∫ΔT dt + b·ΔT, so its
+     SLR can only level off and never falls: "SLR in the SE model does not relax back to its initial level".
+     With b = 0 the metric equals IGTP. The CH4 step is constant here by the model's construction. Results
+     are shown only in a figure (Fig. 4); there is no table.
+   - Both the July research plan ("thermosteric-only") and Marcus's 12-09 reading describe only the main case.
 2. **AGU Fall Meeting 2013, abstract A53D-0207.** "Short Lived Climate Pollutants cause a Long Lived Effect
    on Sea-level Rise: Analyzing climate metrics for sea-level rise." ADS bibcode 2013AGUFM.A53D0207S.
    Proposes a sea-level-rise potential in response to Hu et al. 2013. Author list not retrieved.
@@ -28,9 +38,9 @@ in an abstract or bibliographic record.
    Zickfeld 2017, it says short-lived GHGs matter more, relative to CO2, for sea-level rise than for
    temperature.
 4. **Balcombe et al. (2018).** Methane emissions: choosing the right climate metric and time horizon.
-   *Environ. Sci.: Processes Impacts*. doi:10.1039/c8em00414e. A review that quotes GSP values for CH4.
-   The 78, 18 and 3.8 g CO2-eq per g CH4 at 20, 100 and 500 yr come from a search summary and were not
-   checked against the paper.
+   *Environ. Sci.: Processes Impacts*. doi:10.1039/c8em00414e. A review that quotes GSP values for CH4. A
+   search summary gave 78, 18 and 3.8 at 20, 100 and 500 yr. Sterner's Table 1 gives 78, 18 and 3.9 (GSPth).
+   Balcombe itself was not read.
 5. **Social-cost-of-methane models run a CH4 pulse through a sea-level model, but report dollars.**
    - EPA (2023) SC-GHG report. Local PDF `epa_scghg_2023_report_final.pdf`. (Verified for DSCIM.) DSCIM takes
      the SLR from a pulse from the Kopp et al. 2016 semi-empirical model driven by FaIR, quantile-mapped to
@@ -90,10 +100,21 @@ in an abstract or bibliographic record.
 
 ## D. Has anyone else run the pulse experiment?
 
-One peer-reviewed study has: Sterner et al. 2014. It used a pulse, an upwelling-diffusion EBM, thermosteric
-SLR plus a semi-empirical total, no separate ice-sheet or glacier components, one deterministic background
-and a pre-AR6 calibration. SC-CH4 models also run CH4 pulses through sea-level models but report damages.
-Zickfeld 2017 is a cessation experiment.
+One peer-reviewed study has: Sterner et al. 2014. It used pulses, a constant present-day background and a
+pre-AR6 calibration. It had no separate ice-sheet or glacier components. Its two sea-level models bracket
+the question of persistence:
+- Thermal expansion alone recedes: 32 % of the CH4 peak remains at 200 yr. The GC092 poster's T10 finds
+  CH4-pulse thermal expansion keeps 39–47 % of its peak in 2300, 270 yr after a 2030 pulse. The backgrounds
+  and horizons differ.
+- The semi-empirical total cannot fall, so a constant CH4 step is built into the model form.
+
+In our emulators the CH4 step is an outcome of the components and depends on the estimator (memory
+`ch4_slr_step_to_2500`). At 420 yr against 120 yr after the pulse, the mean is near flat in Ladrillo (0.95)
+and BRICK 2.0 (0.91), and so is MAGICC-SLR's median (1.07). The median draw falls in the DAIS models (0.65
+and 0.40), because thermal expansion and glaciers give back.
+
+SC-CH4 models also run CH4 pulses through sea-level models but report damages. Zickfeld 2017 is a cessation
+experiment.
 
 ## E. Still open
 
@@ -102,4 +123,5 @@ Zickfeld 2017 is a cessation experiment.
 - Google Scholar forward citations of Sterner 2014 (Semantic Scholar lists 25).
 - AGU/EGU 2025–26 abstracts, and whether the SURFER v3.0 group (Couplet et al. 2025, *GMD*) has posted a
   pulse result. These are items from the July plan.
-- PDFs not yet in Papers: Sterner 2014 (paywalled); Sadai 2025, Nauels 2019 and Nauels 2025 (open access).
+- PDFs not yet in Papers: Sadai 2025, Nauels 2019 and Nauels 2025 (open access).
+- Sterner's online resources (Fig. OR11, to 1000 yr; Tables OR1–OR4) were not read.
