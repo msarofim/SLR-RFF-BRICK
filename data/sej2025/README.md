@@ -69,3 +69,15 @@ repo README's cm values (e.g. `SLR2_21` 230 [−164, 755] mm ↔ 23 [−16, 76] 
   shares (370–615 samples each; the other six 81–100, merged by rounding): each marginal is a 101-point percentile grid
   (0th–100th), so about 1 % of the samples sit exactly at each end of the support. Net and total columns are sums
   (about 3,000–5,000 distinct values).
+
+## Added 2026-12-09: the FACTS2 module's coupled samples (download approved by Marcus)
+- `facts2_module/SEJ25_emulandice2050_recoupled_by_warming.csv`, from github.com/liz-davis/SEJ2025-icesheets at commit
+  831b388 (path `data/input/monte_carlo_sej_samples/`, Git LFS; fetched from media.githubusercontent.com pinned to that
+  commit). 111,674,615 B; sha256 `abff3e44ce04389abb6cfe0fa643803fbf4ed6500fb2e1f27549ac4451bed351` (matches the LFS
+  pointer), md5 `8bf62f2b0d739da7319c219bcbd68dd0`. Not modified. Committed to that repo 2026-11-17 (ad738b3); the module
+  is in development and the file is not in the Zenodo record.
+- Format: LF line endings, header row, 50,000 rows × 208 columns: the 117 Zenodo columns, `coupled_trajectory_id`, the
+  emulandice 2050 anchors `EMU2050_{E,W,G,AIS}{2,35,5}_cm` (cm) with pairing ids, and IMBIE-fit `OBS*` fields.
+- Measured (`python/sej25_coupled_file_check.py`): each scenario × year block is the Zenodo block's rows reordered, so a
+  row within one scenario is a 2050–2300 trajectory and the 2100 / 2200 / 2300 marginals and same-year dependence are the
+  Zenodo file's. Rows are not matched across scenarios. Results in `outputs/sej25/README.md` (last section).

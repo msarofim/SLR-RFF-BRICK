@@ -227,3 +227,17 @@ Checked the same day (`gh api`, Zenodo API; nothing downloaded):
   the module's coupled file (S9 + S12 + emulandice 2050 + the IMBIE boundary). `sej25_temporal_corr.py` rebuilt the
   second; the coupled file would check that rebuild (0.87 / 0.81 / 0.68 at 2 / 3.5 / 5 °C) and settle the unknown
   emulandice 2050 E–W correlation. Download not yet approved.
+
+### The coupled file, measured (2026-12-09; Marcus approved the download)
+Results in `outputs/sej25/README.md` (last section), CHANGELOG 2026-12-09c.
+- The file is the Zenodo samples with each scenario × year block reordered intact; within a scenario a row is a
+  trajectory. Emulandice 2050 E–W correlation 0.065–0.069.
+- Antarctic total 2100–2300: 0.86 / 0.80 / 0.57 (2 / 3.5 / 5 °C) against our rebuild's 0.87 / 0.81 / 0.68. At 5 °C the
+  difference is in the cross-sheet cross-year entries (E2100–W2300 0.28 in the file, 0.45 in the max-determinant
+  completion that the coupling script also builds as its target), which its swap refinement weights 0.10.
+- So a FACTS2-trajectory target at 5 °C sits near reservoir + lag (0.53) and well below stock DAIS (0.84).
+
+**Question for Liz Davis (new):** at 5 °C the coupled file's cross-sheet cross-year correlations end 0.06–0.17 below the
+completed target `R` of `02_TEMPORAL_COUPLING_…_MAXDET.py`, which takes the Antarctic total's 2100–2300 rank correlation
+from 0.68 (target) to 0.57 (file). Is the realized file the intended coupling, or the target? And will the coupled file
+be archived with a DOI (the module is in development; the Zenodo record does not contain it)?

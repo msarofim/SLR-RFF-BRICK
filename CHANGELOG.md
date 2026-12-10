@@ -1,3 +1,23 @@
+## 2026-12-09c — The FACTS2 SEJ module's coupled file: 5 °C Antarctic-total coupling is 0.57, not the rebuilt 0.68
+
+Marcus 12-09: "download the liz davis file". `SEJ25_emulandice2050_recoupled_by_warming.csv` (liz-davis/SEJ2025-icesheets
+@ 831b388, 111.7 MB, sha256 matches the LFS pointer) is in `data/sej2025/facts2_module/` (git-ignored; hashes in
+`data/sej2025/README.md`). Expectations were stated in chat before the first run. Results in `outputs/sej25/README.md`, last
+section.
+- `python/sej25_coupled_file_check.py`: each scenario × year block is the Zenodo block's rows reordered (all nine exact),
+  rows are unmatched across scenarios (|ρ| ≤ 0.006), emulandice 2050 E–W is 0.065–0.069. Per-sheet cross-year
+  correlations are within sampling of Table S12 in 8 of 27 cells and 0.004–0.017 below in the rest.
+- Antarctic total 2100–2300: 0.86 / 0.80 / 0.57 against the 11-30 rebuild's 0.87 / 0.81 / 0.68. At 5 °C, reservoir + lag
+  (0.53) is within 0.04 of the file and stock DAIS (0.84) 0.27 above; this corrects the 11-30e reading that neither
+  structure gives the FACTS2 value.
+- `python/sej25_coupled_ais_decomp.py`: the rebuild's copula on the file's measured matrix gives 0.587, so 0.092 of the
+  0.108 gap is the matrix. The cross-sheet cross-year entries differ at 5 °C (E2100–W2300 0.28 vs 0.45 in the
+  max-determinant completion); the upstream swap refinement weights those pairs 0.10. The remaining 0.006–0.016 at every
+  warming level is the Gaussian copula in place of intact panels.
+- Mutation test (`--mutate`, WAIS 5 °C / 2300 shuffled, seed 20261209): the block, sheet and same-year checks fail and the
+  5 °C totals drop (0.571 → 0.435). The 11-30 rebuild output is not quarantined: it reproduces the completed target that
+  the upstream script also builds, and the file departs from that target.
+
 ## 2026-12-09b — Literature: research-plan R7 novelty checks; Sadai and Nauels 2025 PDFs
 
 Continues the earlier 2026-12-09 entry, from `notes/handoff_2026-12-09_slcf_slr_literature.md`. Results are in

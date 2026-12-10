@@ -28,6 +28,8 @@ the full model in addition to the observations; a snowfall-gain degree of freedo
 | LP at the elicited 5 / 50 / 95 only | `python/sej25_lp_elicited.py` → `pi_resv_n125k480/sej25_lp_elicited.csv`, `log_sej25_lp_elicited.txt` |
 | within-cell dependence vs the preprint's Table S9 | `python/sej25_dependence_vs_s9.py` → `sej25_dependence_vs_s9.csv` |
 | DAIS cross-horizon correlation vs the FACTS2 coupling (Table S12) | `python/sej25_temporal_corr.py` → `sej25_temporal_corr.csv` |
+| FACTS2 module's coupled file vs Zenodo, Table S12 and the rebuild | `python/sej25_coupled_file_check.py` → `sej25_coupled_file_check.csv` (mutation run: `mutation_sej25_coupled_file_check.csv`) |
+| why its 5 °C Antarctic total misses the rebuild | `python/sej25_coupled_ais_decomp.py` → `sej25_coupled_ais_decomp.csv` |
 | Monte Carlo tails vs the classical model's intrinsic range | `python/sej25_overshoot_check.py` → `sej25_overshoot_check.csv`, `log_sej25_overshoot_check.txt` |
 | quarantined runs | `outputs/quarantine/20261129_sej25_wide_kappa_level/`, `outputs/quarantine/20261129b_sej25_reference_year/`, `outputs/quarantine/20261130_sej25_overshoot_missing_code/` |
 
@@ -404,9 +406,55 @@ reservoir + lag, and 0.069 for the non-converged six-bin stock fit; all values i
   at 5 °C is whatever the structure and the prior give (0.53 to 0.84 across the two structures). A target taken from
   FACTS2's trajectories would place it near 0.68, which neither structure's minimum-information fit gives, and the
   extra target would discriminate between them.
+  - **Corrected 2026-12-09:** the FACTS2 module's coupled file gives 0.57 at 5 °C, below this rebuild's 0.68 (last
+    section). Reservoir + lag (0.53) is within 0.04 of it; stock DAIS (0.84) is 0.27 above.
 - The six-bin targets (with the non-elicited 25 / 75 bins) pull stock DAIS's 5 °C 2100–2300 correlation down to 0.39;
   that is the 5 °C / 2200 timing constraint of test 2b, from a fit that does not converge.
 - At 3.5 °C the rebuilt total (0.81) is more correlated across 2100–2300 than either sheet in Table S12 (0.76, 0.78).
 - Caveats: DAIS's single Antarctic volume against FACTS2's E + W; a Gaussian copula in place of FACTS2's rank matching of
   intact panels; minimum-information fits stay close to the box prior (uniform in log λ and T_crit), so another prior
   would give other values; sampling error of a weighted correlation at ESS 2,400–3,400 is about 0.005–0.01.
+
+## The FACTS2 module's coupled file against our rebuild (2026-12-09, Marcus: "download the liz davis file")
+
+Input: `data/sej2025/facts2_module/SEJ25_emulandice2050_recoupled_by_warming.csv` from `liz-davis/SEJ2025-icesheets`
+@ 831b388 (the module samples whole rows of it). It was committed there on 2026-11-17, 80 minutes after the 7fe3e73
+update of the coupling script in `bobkopp/ice-sheet-sej-2025`. Scripts `python/sej25_coupled_file_check.py` and
+`python/sej25_coupled_ais_decomp.py`. Expectations were written in chat before the first run. Tolerances are three
+sampling standard errors of a Gaussianized-rank correlation, 3 (1 − ρ²) / √n (n 50,000; 200,000 for the rebuild).
+
+What the file is:
+- Each scenario × year block (E, W, G, their A / D / R processes and SLR; 13 columns) is the Zenodo block's rows reordered:
+  maximum deviation 0 in all nine blocks. Same-year dependence is the Zenodo file's (difference ≤ 2e-15).
+- Rows are not matched across warming scenarios (|ρ| ≤ 0.006), as the module's README says.
+- Emulandice 2050 E–W correlation 0.068 / 0.065 / 0.069 at 2 / 3.5 / 5 °C. The rebuild ran 0 / 0.5 / 0.9; at the
+  measured value its Antarctic totals move by at most 0.002.
+- Per sheet, the cross-year correlations match Table S12 within sampling in 8 of 27 cells; the others are 0.004–0.017
+  below (largest GrIS 2200–2300, 0.978–0.984 against 0.995–0.999). The 2050 rows are below the regularized DP21 /
+  FittedISMIP blocks by 0.04–0.07 (EAIS), 0.03–0.05 (WAIS at 2 °C) and about 0.01 (GrIS).
+
+Antarctic total (E + W), rank correlation 2100–2300 (2100–2200 at 5 °C in brackets):
+
+| ensemble | 2 °C | 3.5 °C | 5 °C |
+|---|---|---|---|
+| FACTS2 coupled file | 0.86 | 0.80 | 0.57 (0.73) |
+| FACTS2 target, rebuilt 11-30 | 0.87 | 0.81 | 0.68 (0.80) |
+| rebuild's Gaussian copula on the coupled file's measured 12 × 12 matrix | 0.87 | 0.81 | 0.59 (0.75) |
+| stock DAIS fitted to the elicited 5 / 50 / 95 (joint; ESS 3,268) | 0.91 | 0.97 | 0.84 |
+| reservoir + lag fitted the same way (joint; ESS 3,446) | 0.75 | 0.72 | 0.53 |
+
+- The 5 °C gap (0.108) is mostly the matrix: with the coupled file's measured matrix the rebuild's copula gives 0.587,
+  so 0.092 of it comes from the correlation matrix and 0.006–0.016 at every warming level from the Gaussian copula in
+  place of intact panels.
+- The entries that differ are cross-sheet and cross-year. At 5 °C: E2100–W2300 0.28 against 0.45 in the max-determinant
+  completion, E2300–W2100 0.28 against 0.41, E2050–W2100 0.26 against 0.36. At 2 and 3.5 °C every E–W entry is within
+  0.03 of the completion. No source specifies these entries: the completion fills them, and the coupling script's swap
+  refinement (`refine` @ 7fe3e73) weights cross-component cross-year pairs 0.10, against its PAIR_PRIORITY for
+  same-component pairs. At 5 °C they end 0.06–0.17 below the completed target that script builds.
+- Reading: a FACTS2-trajectory target at 5 °C is 0.57. Reservoir + lag (0.53; sampling se about 0.01; joint against
+  rows-fixed spread 0.043) is within 0.04 of it, and stock DAIS (0.84) is 0.27 above. Which value FACTS2 intends (the
+  realized 0.57 or its completed target 0.68) is a question for Liz Davis.
+- Mutation test (`--mutate`: WAIS at 5 °C / 2300 shuffled, seed 20261209): the panel, sheet-panel and same-year checks
+  for that block fail, WAIS 5 °C 2100–2300 falls from 0.475 to 0.000 and the Antarctic total from 0.571 to 0.435.
+- Caveat: the module is in development; Liz Davis (11-30) named the Zenodo record and Bob's repo as the versions to use.
+  This file may change; the check pins its sha256.
