@@ -206,6 +206,9 @@ rests on searches, not a systematic database review.
 
 ## F. Dollars per centimetre: Bolliger et al. 2026 (added 12-10)
 
+Marcus 12-10: the paper will not use this per-centimetre approach. He hopes Lisa Rennels may run pyCIAM for
+global damages (not yet arranged). The estimate below is kept only as an order-of-magnitude check.
+
 - **Bolliger, I., Cederberg, G., Dangendorf, S., Depsky, N., Huprikar, A., Kopp, R. E., et al. (2026).**
   Quantifying asymmetries in the societal impact of mass loss from the Antarctic and Greenland Ice Sheets.
   *Earth's Future* 14, e2024EF005914. doi:10.1029/2024EF005914. In Papers under its full title (Marcus

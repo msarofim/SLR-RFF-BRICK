@@ -9,6 +9,8 @@ Marcus (12-10) added the paper to Papers as relevant to the pulse analysis. New 
 - Order-of-magnitude global cost of our pulses through 2100 (flat cost stream inferred from the paper's three
   discount rates): CO2 $0.17–0.35 and CH4 $0.59–1.1 per tCO2e. Our U.S. FrEDI coastal total is larger than the
   CO2 figure because 87–88 % of it is high-tide-flooding traffic, which pyCIAM omits.
+- Marcus (12-10): not using the per-centimetre approach in the paper; he hopes Lisa Rennels may run pyCIAM for
+  global damages.
 
 ## 2026-12-09c — The FACTS2 SEJ module's coupled file: 5 °C Antarctic-total coupling is 0.57, not the rebuilt 0.68
 
