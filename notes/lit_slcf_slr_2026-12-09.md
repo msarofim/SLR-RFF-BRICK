@@ -203,3 +203,36 @@ rests on searches, not a systematic database review.
 - Errickson 2021: whether its SLR comes from BRICK or from FUND's sea-level equation.
 - The July research plan's §1/§2 descriptions of Sterner ("thermosteric-only") and Zickfeld (pulse prior
   art) are out of date; the plan carries Marcus's notes and is unedited.
+
+## F. Dollars per centimetre: Bolliger et al. 2026 (added 12-10)
+
+- **Bolliger, I., Cederberg, G., Dangendorf, S., Depsky, N., Huprikar, A., Kopp, R. E., et al. (2026).**
+  Quantifying asymmetries in the societal impact of mass loss from the Antarctic and Greenland Ice Sheets.
+  *Earth's Future* 14, e2024EF005914. doi:10.1029/2024EF005914. In Papers under its full title (Marcus
+  12-10). (Verified, main text; the supplement was not read. The PDF's text layer holds only the watermark,
+  so it cannot be searched.) Code: Zenodo 10.5281/zenodo.17642465, Code Ocean 10.24433/CO.6775733.v3.
+  - The Social Cost of Ice Sheet Mass loss (SC-ISM) is the net present cost of adding 1 cm of GMSL in 2020
+    and holding it, on top of AR6 median sea level, from pyCIAM (DSCIM-Coastal v1.2) with optimal
+    adaptation. The pulse is in sea level; there is no emission, gas or climate model, so §D is unchanged.
+  - Global, 2 % discounting, 2019$, median (range) of 80 SLR and socioeconomic scenarios: uniform $58 bn
+    per cm (52–73), Antarctica $63 bn (57–80), Greenland $49 bn (44–62). At 1.5 % and 3 %, for the central
+    scenario: Antarctica $72 and $48 bn, Greenland $55 and $37 bn (central at 2 %: $63 and $48 bn).
+  - Antarctica costs 29 % more per cm than Greenland because Greenland's fingerprint is weak around the
+    North Atlantic. The horizon appears to be 2100 (Fig. 6a).
+  - Do not quote its "~21 million" people inundated at 20 cm: Fig. 2b shows about 2.1 million.
+
+**What it means for our pulses** (poster panel F shares; CO2 and CH4 2030 pulses, mean of six scenarios;
+glaciers and thermal expansion costed as uniform):
+- Weighting each component by its SC-ISM moves the cost per cm by −6 to +6 % from uniform, and the CH4/CO2
+  ratio by less than 2 % in every model. The choice of sea-level model matters far more.
+- The 1 cm held step resembles our mean CH4 response after 2100. It does not resemble CO2, which keeps rising
+  past 2100, beyond the paper's horizon.
+- Rough global cost through 2100, 2 %, discounted to 2030: CO2 $0.17–0.35 per tCO2e and CH4 $0.59–1.1 per
+  tCO2e across the five model arms. Method: the SC-ISM values at 1.5, 2 and 3 % are reproduced within about
+  3 % by a flat undiscounted cost over 80 yr, which is $1.46 bn per cm per yr for the uniform case; that is
+  multiplied by `pulse_slr_diffs_agu26_aisdaily.csv` year by year (median of six scenarios). The flat stream
+  is an inference, so treat these as order of magnitude.
+- Like for like, our U.S. FrEDI Coastal Properties (Proactive) is $0.045–0.087 per tCO2 on the same basis
+  (`npv_agu26_perdraw_aisdaily.csv`), 19–26 % of that global estimate for CO2. Our U.S. coastal total
+  (Reactive, $0.31–0.85) exceeds the global estimate because 87–88 % of it is high-tide-flooding traffic,
+  which pyCIAM does not include.

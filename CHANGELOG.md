@@ -1,3 +1,15 @@
+## 2026-12-10 — Literature: Bolliger et al. 2026, social cost of ice sheet mass loss
+
+Marcus (12-10) added the paper to Papers as relevant to the pulse analysis. New §F in
+`notes/lit_slcf_slr_2026-12-09.md`.
+
+- It prices a 1 cm held sea-level step (uniform $58 bn per cm, Antarctica $63 bn, Greenland $49 bn; 2 %, 2019$)
+  with no emission or gas, so the novelty finding in §D is unchanged.
+- Applied to the poster's component shares, the fingerprint asymmetry moves the CH4/CO2 cost ratio by less than 2 %.
+- Order-of-magnitude global cost of our pulses through 2100 (flat cost stream inferred from the paper's three
+  discount rates): CO2 $0.17–0.35 and CH4 $0.59–1.1 per tCO2e. Our U.S. FrEDI coastal total is larger than the
+  CO2 figure because 87–88 % of it is high-tide-flooding traffic, which pyCIAM omits.
+
 ## 2026-12-09c — The FACTS2 SEJ module's coupled file: 5 °C Antarctic-total coupling is 0.57, not the rebuilt 0.68
 
 Marcus 12-09: "download the liz davis file". `SEJ25_emulandice2050_recoupled_by_warming.csv` (liz-davis/SEJ2025-icesheets
