@@ -376,3 +376,5 @@ outputs/sej25/log_sej25_*.txt
 outputs/sej25/sej25_gis_reach_draws*.csv
 outputs/sej25/log_sej25_gis_reach_*.txt
 outputs/sej25/log_sej25_gis_ssp_check.txt
+# SEJ files received directly from the authors: not public, never commit
+data/sej2025/davis_2026-12-14/
